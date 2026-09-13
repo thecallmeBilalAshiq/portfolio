@@ -1,7 +1,7 @@
 export const experienceData = [
   {
     company: "ELEVEX - FOCUSED DHA Lahore",
-    logo: "/logos/elevex_logo.jpeg",
+    logo: "https://res.cloudinary.com/iqtgqdjs/image/upload/v1789327510/elevextechnologies_logo-removebg-preview_fbvyyk.png",
     date: "September 01, 2026 - continue",
     position: "Associate Software Engineer",
     responsibilities: [

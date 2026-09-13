@@ -81,7 +81,7 @@ export default function FooterSection() {
                 <i className="fas fa-phone"></i> +92 308 866 0209
               </a>
               <a href="#" className="footer-link">
-                <i className="fas fa-map-marker-alt"></i> Faisalabad, Pakistan
+                <i className="fas fa-map-marker-alt"></i> Lahore, Pakistan
               </a>
             </div>
           </div>

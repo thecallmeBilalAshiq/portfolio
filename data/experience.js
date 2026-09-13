@@ -1,13 +1,24 @@
 export const experienceData = [
   {
+    company: "ELEVEX - FOCUSED DHA Lahore",
+    logo: "/logos/elevex_logo.jpeg",
+    date: "September 01, 2026 - continue",
+    position: "Associate Software Engineer",
+    responsibilities: [
+      " Data Engineer - building and maintaining ETL/ELT pipelines orchestrated with Apache Airflow.",
+      " Full Stack Developer - designing and shipping end-to-end features across the stack."
+    ]
+  },
+
+  {
     company: "COLABS - Technology Incubator",
     logo: "/logos/colabs_logo.png",
     date: "July 01, 2026 - Aug 13, 2026",
     position: "Rocket Intern",
     responsibilities: [
-      "Supporting the team in employee engagement, HR operations, recruitment coordination, and culture-building initiatives across COLABS.",
-      "Applying technology and AI automation to streamline HR workflows, improve communication, and enhance overall department efficiency."
-    ]
+      "Applied technology and AI automation to streamline HR workflows, improve communication, and enhance overall department efficiency.",
+      "Supported the team in employee engagement, HR operations, recruitment coordination, and culture-building initiatives across COLABS."
+      ]
   },
   {
     company: "FAST NUCES - National University",
@@ -33,7 +44,7 @@ export const experienceData = [
     company: "AMNESTY International - FAST Chapter",
     logo: "/logos/amnestycfd_logo.jpg",
     date: "June 01, 2025 - July 16, 2026",
-    position: "President",
+    position: "Advisor & President",
     responsibilities: [
       "Leading the AMNESTY International chapter at FAST NUCES. Organizing awareness campaigns and events.",
       "Advocating for human rights and social justice. Collaborating with other student organizations and community partners."

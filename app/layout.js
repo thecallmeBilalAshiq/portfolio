@@ -3,9 +3,10 @@ import Universe3D from '@/components/Universe3D';
 import Depth3D from '@/components/Depth3D';
 import SpaceCrew from '@/components/SpaceCrew';
 import FloatingChatbot from '@/components/FloatingChatbot';
+import { personalInfo } from '@/data/personal';
 
 export const metadata = {
-  metadataBase: new URL('https://thecallmebilalashiq.github.io'),
+  metadataBase: new URL(personalInfo.siteUrl),
   title: 'Muhammad Bilal Ashiq | AI & Software Engineer Portfolio',
   description: 'Official Portfolio of Muhammad Bilal Ashiq - Computer Science Graduate from FAST-NUCES Lahore, specializing in AI, Machine Learning, Next.js, and Full-Stack Engineering.',
   keywords: [
@@ -23,7 +24,7 @@ export const metadata = {
   openGraph: {
     title: 'Muhammad Bilal Ashiq | AI & Software Engineer Portfolio',
     description: 'Explore projects, research, technical skills, and experience of Muhammad Bilal Ashiq.',
-    url: 'https://thecallmebilalashiq.github.io',
+    url: '/',
     siteName: 'Muhammad Bilal Ashiq Portfolio',
     images: [
       {

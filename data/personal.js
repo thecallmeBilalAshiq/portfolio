@@ -6,6 +6,7 @@ export const personalInfo = {
   avatarUrl: "https://avatars.githubusercontent.com/u/138978969",
   location: "Lahore, Pakistan",
   email: "methebilalashiq@gmail.com",
+  siteUrl: "https://bilalashiq.vercel.app",
   phone: "+92 308 8660209",
   gpa: "3.91 CGPA",
   typingSvgUrl: "https://readme-typing-svg.herokuapp.com?color=%23FF4B8B&size=30&center=true&vCenter=true&width=650&lines=Hello!+I'm+Muhammad+Bilal+Ashiq;+AI+%26+Machine+Learning+Engineer;💻+Software+Developer;🎯+Tech+Innovator+%26+Educator;💡+Building+Intelligent+Systems",

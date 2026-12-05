@@ -23,7 +23,7 @@ export default function Navbar() {
     { name: 'Volunteer', sectionId: 'volunteer', pagePath: '/volunteer' },
     { name: 'Certificates', sectionId: 'certificates', pagePath: '/certificates' },
     { name: 'Contact', sectionId: 'contact', pagePath: '/contact' },
-    { name: 'Gallery', sectionId: 'gallery', pagePath: '/gallery' }
+    { name: 'Gallery', sectionId: 'gallery-marquee-section', pagePath: '/gallery' }
   ];
 
   // Scroll spy & navbar background shadow toggle
@@ -41,15 +41,17 @@ export default function Navbar() {
           .map((item) => document.getElementById(item.sectionId))
           .filter(Boolean);
 
-        const scrollPosition = window.scrollY + 200;
-
-        for (let i = sections.length - 1; i >= 0; i--) {
-          const section = sections[i];
-          if (section.offsetTop <= scrollPosition) {
-            setActiveSection(section.id);
-            break;
+        // the lowest section whose top has passed the line; menu order differs from page order
+        const line = window.scrollY + 200;
+        let best = null, bestTop = -Infinity;
+        for (const section of sections) {
+          const top = section.getBoundingClientRect().top + window.scrollY;
+          if (top <= line && top > bestTop) {
+            best = section;
+            bestTop = top;
           }
         }
+        if (best) setActiveSection(best.id);
       }
     };
 
@@ -64,6 +66,13 @@ export default function Navbar() {
     if (mobileMenuOpen) {
       setMobileMenuOpen(false);
     }
+  };
+
+  // the chatbot lives in the root layout; it listens for this event
+  const openChat = () => {
+    playClickSound();
+    setMobileMenuOpen(false);
+    window.dispatchEvent(new Event('chat:open'));
   };
 
   const toggleMobileMenu = () => {
@@ -102,9 +111,17 @@ export default function Navbar() {
                 </li>
               );
             })}
+            <li className="nav-item-serif" role="none">
+              <button type="button" role="menuitem" className="nav-ask" onClick={openChat}>
+                <i className="fas fa-wand-magic-sparkles" aria-hidden="true"></i> Ask Me
+              </button>
+            </li>
           </ul>
 
           <div className="mobile-nav-actions">
+            <button type="button" className="nav-ask nav-ask-mobile" onClick={openChat} aria-label="Ask me anything">
+              <i className="fas fa-wand-magic-sparkles" aria-hidden="true"></i> Ask Me
+            </button>
             <button
               id="mobile-menu-btn"
               className={`mobile-hamburger ${mobileMenuOpen ? 'open' : ''}`}

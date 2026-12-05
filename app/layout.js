@@ -2,6 +2,7 @@ import '@/styles/globals.css';
 import Universe3D from '@/components/Universe3D';
 import Depth3D from '@/components/Depth3D';
 import SpaceCrew from '@/components/SpaceCrew';
+import FloatingChatbot from '@/components/FloatingChatbot';
 
 export const metadata = {
   title: 'Muhammad Bilal Ashiq | AI & Software Engineer Portfolio',
@@ -61,6 +62,7 @@ export default function RootLayout({ children }) {
         <SpaceCrew />
         <Depth3D />
         {children}
+        <FloatingChatbot />
       </body>
     </html>
   );

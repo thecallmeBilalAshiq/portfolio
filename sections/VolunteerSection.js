@@ -12,9 +12,9 @@ export default function VolunteerSection() {
           title="Volunteer Experience"
         />
 
-        <div className="volunteer-grid">
+        <div className="hud-grid" style={{ '--n': volunteerData.length }}>
           {volunteerData.map((item, idx) => (
-            <VolunteerCard key={idx} item={item} />
+            <VolunteerCard key={idx} item={item} index={idx} />
           ))}
         </div>
       </div>

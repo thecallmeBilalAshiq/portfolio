@@ -1392,7 +1392,7 @@
             color: white;
             border: none;
             cursor: pointer;
-            box-shadow: 0 10px 25px rgba(108, 99, 255, 0.4);
+            box-shadow: 0 10px 25px rgba(167, 139, 250, 0.4);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -1403,7 +1403,7 @@
 
         .chat-widget-btn:hover {
             transform: scale(1.1) rotate(15deg);
-            box-shadow: 0 15px 30px rgba(108, 99, 255, 0.6);
+            box-shadow: 0 15px 30px rgba(167, 139, 250, 0.6);
         }
 
         .chat-widget-container {
@@ -1541,9 +1541,9 @@
         }
 
         .chat-chip {
-            background: rgba(108, 99, 255, 0.1);
+            background: rgba(167, 139, 250, 0.1);
             color: var(--primary);
-            border: 1px solid rgba(108, 99, 255, 0.2);
+            border: 1px solid rgba(167, 139, 250, 0.2);
             padding: 0.4rem 0.8rem;
             border-radius: 50px;
             font-size: 0.75rem;
@@ -1681,7 +1681,7 @@
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            background: rgba(108, 99, 255, 0.1);
+            background: rgba(167, 139, 250, 0.1);
             width: 26px;
             height: 26px;
             border-radius: 50%;

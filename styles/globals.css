@@ -4315,3 +4315,9 @@ html.fx3d .edu-card.reveal-3d:not(.in-view) .edu-bar i { transform: scaleX(0); t
 @media (prefers-reduced-motion: reduce) {
     .radar-sweep, .radar-blip::after, .tx-log p { animation: none; }
 }
+
+/* 404: the terminal, lost */
+.nf { min-height: 100vh; display: grid; align-items: center; padding: 110px 0 60px; }
+.nf-term { max-width: 640px; margin: 0 auto; }
+.nf-code { margin: 0.7rem 0 0.5rem; font: 700 clamp(4rem, 14vw, 7rem)/1 var(--font-mono); letter-spacing: 0.04em; color: #4ade80; text-shadow: 0 0 34px rgba(74, 222, 128, 0.55); }
+.nf-links { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 0.2rem 0 0.9rem; }

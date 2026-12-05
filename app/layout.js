@@ -1,5 +1,7 @@
 import '@/styles/globals.css';
 import Script from 'next/script';
+import Universe3D from '@/components/Universe3D';
+import SpaceCrew from '@/components/SpaceCrew';
 
 export const metadata = {
   title: 'Muhammad Bilal Ashiq | AI & Software Engineer Portfolio',
@@ -57,8 +59,9 @@ export default function RootLayout({ children }) {
         <link rel="stylesheet" href="https://unpkg.com/lenis@1.1.18/dist/lenis.css" />
       </head>
       <body>
+        <Universe3D />
+        <SpaceCrew />
         {children}
-        <Script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js" strategy="beforeInteractive" />
         <Script src="https://unpkg.com/aos@next/dist/aos.js" strategy="afterInteractive" />
       </body>
     </html>

@@ -2961,127 +2961,26 @@
             overflow: hidden;
         }
 
-        .photo-marquee-container {
-            position: relative;
-            width: 100%;
-            overflow: hidden;
-            padding: 1rem 0;
-        }
 
-        .photo-marquee-container::before,
-        .photo-marquee-container::after {
-            content: '';
-            position: absolute;
-            top: 0;
-            width: 120px;
-            height: 100%;
-            z-index: 5;
-            pointer-events: none;
-        }
 
-        .photo-marquee-container::before {
-            left: 0;
-            background: linear-gradient(to right, var(--background), transparent);
-        }
 
-        .photo-marquee-container::after {
-            right: 0;
-            background: linear-gradient(to left, var(--background), transparent);
-        }
 
-        .photo-marquee-track {
-            display: flex;
-            gap: 1.5rem;
-            width: max-content;
-            animation: infiniteMarqueeScroll 40s linear infinite;
-        }
 
-        .photo-marquee-track:hover {
-            animation-play-state: paused;
-        }
 
-        @keyframes infiniteMarqueeScroll {
-            0% {
-                transform: translateX(0);
-            }
-            100% {
-                transform: translateX(-33.333%);
-            }
-        }
 
-        .marquee-photo-card {
-            flex-shrink: 0;
-            height: 320px;
-            border-radius: 18px;
-            overflow: hidden;
-            position: relative;
-            border: 1.5px solid rgba(108, 99, 255, 0.2);
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
-            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-            cursor: pointer;
-            text-decoration: none;
-            display: block;
-        }
 
-        .marquee-photo-card.portrait {
-            width: 230px;
-        }
 
-        .marquee-photo-card.landscape {
-            width: 420px;
-        }
 
-        .marquee-photo-card:hover {
-            transform: translateY(-8px) scale(1.03);
-            border-color: rgba(108, 99, 255, 0.6);
-            box-shadow: 0 20px 45px rgba(108, 99, 255, 0.3);
-        }
 
-        .marquee-photo-card img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
-        }
 
-        .marquee-photo-card:hover img {
-            transform: scale(1.1);
-        }
 
-        .marquee-photo-overlay {
-            position: absolute;
-            inset: 0;
-            background: linear-gradient(180deg, transparent 50%, rgba(10, 15, 30, 0.85) 100%);
-            display: flex;
-            align-items: flex-end;
-            padding: 1.25rem 1rem;
-            opacity: 0.85;
-            transition: opacity 0.3s ease;
-        }
 
-        .marquee-photo-card:hover .marquee-photo-overlay {
-            opacity: 1;
-        }
 
-        .marquee-photo-tag {
-            color: #ffffff;
-            font-size: 0.82rem;
-            font-weight: 600;
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            letter-spacing: 0.2px;
-        }
 
         @media (max-width: 768px) {
-            .marquee-photo-card {
-                height: 250px;
-            }
-            .marquee-photo-card.portrait {
-                width: 180px;
-            }
-            .marquee-photo-card.landscape {
-                width: 300px;
-            }
         }
+
+
 
 
 
@@ -4298,6 +4197,44 @@ html.fx3d .edu-card.reveal-3d:not(.in-view) .edu-bar i { transform: scaleX(0); t
 .hud-verify:focus-visible { outline: 2px solid #67e8f9; outline-offset: 2px; }
 @media (max-width: 1100px) { .hud-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 760px) { .hud-grid { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---- Moments (home): two 35mm film strips crossing, rolling in opposite directions ---- */
+.reel { position: relative; display: block; padding: 2.4rem 0 3.4rem; overflow: hidden; cursor: pointer; }
+.film {
+    position: relative;
+    width: 112%;
+    margin-left: -6%;
+    background: linear-gradient(180deg, #1b150f, #0e0b08 50%, #1b150f);
+    box-shadow: 0 30px 60px -24px rgba(0, 0, 0, 0.95), inset 0 1px 0 rgba(255, 255, 255, 0.07), inset 0 -1px 0 rgba(255, 255, 255, 0.05);
+    rotate: -3deg;
+}
+.film.is-b { z-index: 1; margin-top: -34px; rotate: 2.6deg; }
+.film::after { content: ''; position: absolute; inset: 0; z-index: 3; pointer-events: none; background: linear-gradient(90deg, rgba(4, 7, 18, 0.95), transparent 14%, transparent 86%, rgba(4, 7, 18, 0.95)); } /* ends fade into space */
+.film-track {
+    display: flex;
+    gap: 14px;
+    width: max-content;
+    padding: 30px 14px 30px 0; /* right padding = gap, so a third of the track is exactly one set */
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='14'%3E%3Crect x='7' y='2' width='12' height='10' rx='2.5' fill='%23e8e0cc'/%3E%3C/svg%3E") 0 5px / 26px 14px repeat-x, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='14'%3E%3Crect x='7' y='2' width='12' height='10' rx='2.5' fill='%23e8e0cc'/%3E%3C/svg%3E") 0 calc(100% - 5px) / 26px 14px repeat-x; /* sprocket holes ride with the film */
+    animation: filmRoll 80s linear infinite;
+}
+.film.is-b .film-track { animation-direction: reverse; animation-duration: 95s; }
+@keyframes filmRoll { to { translate: calc(-100% / 3) 0; } }
+.reel:hover .film-track { animation-play-state: paused; }
+/* frame 220 + gap 14 = 234 = 9 sprocket holes, so the loop never jumps */
+.film-frame { position: relative; flex: none; width: 220px; height: 150px; transition: scale 0.35s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.film-frame:hover { z-index: 2; scale: 1.14; }
+.film-pic { display: block; width: 100%; height: 100%; overflow: hidden; border-radius: 3px; background: #000; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06); transition: box-shadow 0.35s ease; }
+.film-pic img { display: block; width: 100%; height: 100%; object-fit: cover; filter: sepia(0.18) saturate(1.12) contrast(1.06) brightness(0.92); transition: filter 0.35s ease; }
+.film-frame:hover .film-pic { box-shadow: 0 0 0 2px #fbbf24, 0 22px 44px -12px rgba(0, 0, 0, 0.95), 0 0 44px -8px rgba(251, 191, 36, 0.6); }
+.film-frame:hover .film-pic img { filter: none; }
+.film-code { position: absolute; bottom: calc(100% + 3px); left: 2px; font: 700 9px/1 var(--font-mono); letter-spacing: 0.14em; color: #f59e0b; opacity: 0.85; white-space: nowrap; }
+.moments-cta { display: flex; justify-content: center; margin-top: 1.25rem; }
+.moments-cta .btn { display: inline-flex; align-items: center; gap: 0.6rem; }
+@media (max-width: 760px) {
+    .film-frame { width: 168px; height: 114px; } /* 168 + 14 = 182 = 7 holes */
+    .film.is-b { margin-top: -26px; }
+}
 
 /* ==========================================================================
    Contact: a comms console (uplink panel + terminal form, reusing the About console styles) and the horizon footer

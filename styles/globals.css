@@ -1974,37 +1974,8 @@
 
 
 
-        /* Contact Section */
-        .contact-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 4rem;
-        }
 
-        .contact-info-title {
-            font-size: 1.8rem;
-            font-weight: 700;
-            margin-bottom: 2.5rem;
-            position: relative;
-            display: inline-block;
-        }
 
-        .contact-info-title::after {
-            content: '';
-            position: absolute;
-            width: 50px;
-            height: 3px;
-            background: var(--accent-gradient);
-            bottom: -10px;
-            left: 0;
-            border-radius: 2px;
-        }
-
-        .contact-info-items {
-            display: flex;
-            flex-direction: column;
-            gap: 2rem;
-        }
 
         .contact-info-item {
             display: flex;
@@ -2021,36 +1992,9 @@
             box-shadow: var(--shadow-hover);
         }
 
-        .contact-info-icon {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            width: 3.5rem;
-            height: 3.5rem;
-            background: var(--accent-gradient);
-            color: white;
-            border-radius: 10px;
-            margin-right: 1.5rem;
-            flex-shrink: 0;
-            font-size: 1.5rem;
-        }
 
-        .contact-info-content h3 {
-            font-size: 1.2rem;
-            font-weight: 600;
-            margin-bottom: 0.5rem;
-        }
 
-        .contact-info-content p,
-        .contact-info-content a {
-            color: var(--muted-foreground);
-            transition: color 0.3s ease;
-            font-size: 1rem;
-        }
 
-        .contact-info-content a:hover {
-            color: var(--primary);
-        }
 
         .contact-form-container {
             background-color: var(--card);
@@ -2065,24 +2009,7 @@
             box-shadow: var(--shadow-hover);
         }
 
-        .contact-form-title {
-            font-size: 1.8rem;
-            font-weight: 700;
-            margin-bottom: 2.5rem;
-            position: relative;
-            display: inline-block;
-        }
 
-        .contact-form-title::after {
-            content: '';
-            position: absolute;
-            width: 50px;
-            height: 3px;
-            background: var(--accent-gradient);
-            bottom: -10px;
-            left: 0;
-            border-radius: 2px;
-        }
 
         .form-group {
             margin-bottom: 1.5rem;
@@ -2109,7 +2036,6 @@
         .form-control:focus {
             outline: none;
             border-color: var(--primary);
-            box-shadow: 0 0 0 3px rgba(108, 99, 255, 0.3);
             box-shadow: 0 0 0 3px rgba(167, 139, 250, 0.3);
         }
 
@@ -2124,53 +2050,11 @@
             resize: vertical;
         }
 
-        .submit-btn {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            width: 100%;
-            padding: 1rem 2rem;
-            background: var(--accent-gradient);
-            color: white;
-            border: none;
-            border-radius: 50px;
-            font-weight: 600;
-            font-size: 1rem;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            box-shadow: 0 10px 20px rgba(67, 206, 162, 0.3);
-            font-family: 'Poppins', sans-serif;
-        }
 
-        .submit-btn:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 15px 30px rgba(67, 206, 162, 0.4);
-        }
 
-        .submit-btn i {
-            margin-right: 0.75rem;
-            font-size: 1.1rem;
-        }
 
-        .form-success {
-            background-color: rgba(34, 197, 94, 0.1);
-            color: rgb(34, 197, 94);
-            padding: 1rem 1.5rem;
-            border-radius: 10px;
-            margin-bottom: 1.5rem;
-            display: none;
-            font-weight: 500;
-        }
 
-        .form-success.active {
-            display: flex;
-            align-items: center;
-        }
 
-        .form-success i {
-            margin-right: 0.75rem;
-            font-size: 1.2rem;
-        }
 
         /* Footer */
         .footer {
@@ -4338,4 +4222,48 @@ html.fx3d .edu-card.reveal-3d:not(.in-view) .edu-bar i { transform: scaleX(0); t
 .comms-copy { display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.28rem 0.55rem; border-radius: 6px; cursor: pointer; font: 600 0.66rem/1 var(--font-mono); color: #a5f3fc; background: rgba(34, 211, 238, 0.08); border: 1px solid rgba(103, 232, 249, 0.35); }
 .comms-copy:hover { background: rgba(34, 211, 238, 0.18); }
 .comms-copy:focus-visible { outline: 2px solid #67e8f9; outline-offset: 2px; }
+
+/* radar: a sweeping beam, range rings, crosshair and a pulsing blip on Lahore */
+.radar { position: relative; width: 168px; aspect-ratio: 1; overflow: hidden; border-radius: 50%; background: radial-gradient(circle, transparent 0 31%, rgba(34, 211, 238, 0.28) 31.5% 32.3%, transparent 32.8% 64%, rgba(34, 211, 238, 0.28) 64.5% 65.3%, transparent 65.8%), radial-gradient(circle, rgba(34, 211, 238, 0.1), transparent 70%); border: 1px solid rgba(103, 232, 249, 0.5); box-shadow: 0 0 30px -10px #22d3ee, inset 0 0 30px rgba(34, 211, 238, 0.1); }
+.radar::before { content: ''; position: absolute; inset: 0; background: linear-gradient(rgba(34, 211, 238, 0.28), rgba(34, 211, 238, 0.28)) center / 1px 100% no-repeat, linear-gradient(90deg, rgba(34, 211, 238, 0.28), rgba(34, 211, 238, 0.28)) center / 100% 1px no-repeat; }
+.radar-sweep { position: absolute; inset: 0; border-radius: 50%; background: conic-gradient(transparent 0 72%, rgba(34, 211, 238, 0.06) 78%, rgba(34, 211, 238, 0.45) 99.4%, #a5f3fc 99.7%, transparent 100%); animation: radarSpin 3.4s linear infinite; }
+@keyframes radarSpin { to { rotate: 360deg; } }
+.radar-blip { position: absolute; top: 34%; left: 62%; width: 8px; height: 8px; border-radius: 50%; background: #f472b6; box-shadow: 0 0 10px #f472b6, 0 0 20px #f472b6; }
+.radar-blip::after { content: ''; position: absolute; inset: -7px; border-radius: 50%; border: 1.5px solid #f472b6; animation: nodePing 1.8s ease-out infinite; }
+.radar-blip em { position: absolute; top: -3px; left: 13px; font: 700 0.58rem/1 var(--font-mono); font-style: normal; letter-spacing: 0.12em; color: #f9a8d4; }
+
+/* terminal form */
+.comms-term .term-body { display: flex; flex-direction: column; }
+.tx-fields { display: grid; gap: 0.9rem; margin: 1rem 0 1.2rem; }
+.tx-field { display: grid; grid-template-columns: 92px minmax(0, 1fr); align-items: baseline; gap: 0.7rem; }
+.tx-field > span { font: 600 0.82rem/1 var(--font-mono); color: #4ade80; text-shadow: 0 0 10px rgba(74, 222, 128, 0.45); }
+.tx-field input, .tx-field textarea {
+    width: 100%;
+    padding: 0.45rem 0.15rem;
+    border: 0;
+    border-bottom: 1px dashed rgba(74, 222, 128, 0.38);
+    border-radius: 0;
+    outline: 0;
+    font: 400 0.9rem/1.5 var(--font-mono);
+    color: #f1f5f9;
+    caret-color: #4ade80;
+    background: transparent;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+.tx-field textarea { min-height: 7.5rem; padding: 0.6rem 0.75rem; resize: vertical; border: 1px dashed rgba(74, 222, 128, 0.38); border-radius: 8px; }
+.tx-field.is-message { align-items: start; }
+.tx-field input::placeholder, .tx-field textarea::placeholder { color: rgba(148, 163, 184, 0.45); }
+.tx-field input:focus { border-bottom: 1px solid #4ade80; box-shadow: 0 8px 14px -12px #4ade80; }
+.tx-field textarea:focus { border: 1px solid #4ade80; background: rgba(74, 222, 128, 0.04); box-shadow: 0 0 22px -12px #4ade80; }
+.tx-submit { display: inline-flex; align-items: center; gap: 0.55rem; align-self: flex-start; padding: 0.75rem 1.25rem; border: 0; border-radius: 8px; cursor: pointer; font: 700 0.8rem/1 var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; color: #02050d; background: #4ade80; box-shadow: 0 0 26px -6px #4ade80; transition: translate 0.2s ease, box-shadow 0.2s ease; }
+.tx-submit:hover { translate: 0 -2px; box-shadow: 0 0 34px -4px #4ade80; }
+.tx-submit:focus-visible { outline: 2px solid #67e8f9; outline-offset: 3px; }
+.tx-log { margin-top: 1rem; }
+.tx-log p { margin: 0; font: 400 0.82rem/1.7 var(--font-mono); color: #94a3b8; animation: txLine 0.3s ease backwards; }
+.tx-log p:nth-child(2) { animation-delay: 0.3s; }
+.tx-log p:nth-child(3) { animation-delay: 0.6s; }
+.tx-log b { color: #4ade80; font-weight: 700; }
+.tx-log .tx-done { color: #86efac; }
+.tx-log a { color: #67e8f9; }
+@keyframes txLine { from { opacity: 0; translate: -6px 0; } }
 

@@ -2,12 +2,7 @@
 
 import { useState, useRef, useEffect } from 'react';
 import { personalInfo } from '@/data/personal';
-import { projectsData } from '@/data/projects';
-import { experienceData } from '@/data/experience';
-import { educationData } from '@/data/education';
-import { skillsData } from '@/data/skills';
-import { certificatesData } from '@/data/certificates';
-import { awardsData } from '@/data/awards';
+import { askPortfolio } from '@/utils/portfolioSearch';
 
 export default function FloatingChatbot() {
   const [isOpen, setIsOpen] = useState(false);
@@ -16,18 +11,31 @@ export default function FloatingChatbot() {
   const [messages, setMessages] = useState([
     {
       sender: 'bot',
-      text: "Hello there! 👋 I am Bilal's dedicated AI assistant. Ask me anything about Bilal's certifications, education, experience, or high-impact projects like NeuroHire!"
+      text: "Hello there! 👋 I'm Bilal's portfolio assistant. Ask me anything about his projects, experience, skills, education, awards or how to reach him."
     }
   ]);
   const [isTyping, setIsTyping] = useState(false);
 
   const messagesEndRef = useRef(null);
+  const inputRef = useRef(null);
+  const lastCard = useRef(null); // lets "what stack does it use?" refer to the previous answer
 
   useEffect(() => {
     const timer = setTimeout(() => {
       setShowTooltip(true);
     }, 2500);
     return () => clearTimeout(timer);
+  }, []);
+
+  // the "Ask Me" button in the navbar opens the chat from any page
+  useEffect(() => {
+    const open = () => {
+      setIsOpen(true);
+      setShowTooltip(false);
+      setTimeout(() => inputRef.current?.focus(), 350);
+    };
+    window.addEventListener('chat:open', open);
+    return () => window.removeEventListener('chat:open', open);
   }, []);
 
   useEffect(() => {
@@ -38,67 +46,19 @@ export default function FloatingChatbot() {
 
   const handleSend = (textToSend) => {
     const query = (textToSend || inputVal).trim();
-    if (!query) return;
+    if (!query || isTyping) return;
 
     setMessages((prev) => [...prev, { sender: 'user', text: query }]);
     setInputVal('');
     setIsTyping(true);
 
+    // answered in the browser from data/*.js (utils/portfolioSearch): free, instant, never made up
+    const { text, cardId } = askPortfolio(query, lastCard.current);
+    lastCard.current = cardId;
     setTimeout(() => {
-      const botReply = generateNLPResponse(query);
-      setMessages((prev) => [...prev, { sender: 'bot', text: botReply }]);
+      setMessages((prev) => [...prev, { sender: 'bot', text }]);
       setIsTyping(false);
-    }, 500);
-  };
-
-  const generateNLPResponse = (query) => {
-    const lower = query.toLowerCase().trim();
-
-    if (/^(hi|hello|hey|greetings|who are you|intro|about)/i.test(lower)) {
-      return `Hello! 👋 I am **${personalInfo.name}**. I am an AI Engineer & Software Developer from **${personalInfo.location}**. I specialize in **Artificial Intelligence, Machine Learning, Full-Stack Development (Next.js, React, Supabase)**, and **Backend Engineering (Spring Boot, Java, PostgreSQL)**. Feel free to ask about my projects, skills, education, or contact details!`;
-    }
-
-    if (lower.includes('freelance') || lower.includes('client')) {
-      const freelance = projectsData.filter((p) => p.categories.includes('freelance'));
-      let resp = `I have engineered several high-impact **Freelance & Client Projects**:\n\n`;
-      freelance.forEach((p, i) => {
-        resp += `${i + 1}. **${p.title}**\n   - ${p.description}\n   - **Stack:** ${p.tags.join(', ')}\n\n`;
-      });
-      return resp.trim();
-    }
-
-    if (lower.includes('contact') || lower.includes('email') || lower.includes('phone') || lower.includes('reach') || lower.includes('hire') || lower.includes('linkedin') || lower.includes('github')) {
-      return `You can reach me directly via:\n- 📧 **Email:** [${personalInfo.email}](mailto:${personalInfo.email})\n- 📞 **Phone:** [${personalInfo.phone}](tel:${personalInfo.phone})\n- 📍 **Location:** ${personalInfo.location}\n\nI am actively open for full-time roles, AI/software engineering positions, and freelance software projects!`;
-    }
-
-    if (lower.includes('neurohire')) {
-      const nh = projectsData.find((p) => p.id === 'neurohire');
-      if (nh) {
-        return `**${nh.title}**:\n${nh.description}\n\n**Technologies:** ${nh.tags.join(', ')}`;
-      }
-    }
-
-    if (lower.includes('skill') || lower.includes('stack') || lower.includes('technology') || lower.includes('languages')) {
-      return `My core technical stack includes:\n\n- **AI & Machine Learning:** Python, PyTorch, Transformers, NLP, RAG, OpenCV, YOLO.\n- **Full-Stack & Web:** Next.js, React, JavaScript, HTML5, CSS3.\n- **Backend & Databases:** Spring Boot, Java, FastAPI, PostgreSQL, Supabase, MongoDB.\n- **Tools:** Docker, Linux, Git/GitHub, Figma.`;
-    }
-
-    if (lower.includes('education') || lower.includes('degree') || lower.includes('fast') || lower.includes('university')) {
-      return `Regarding my education:\n\n- **BSCS** (Bachelor of Science in Computer Science) at **FAST NUCES** (2022-2026).\n- **BSIT** at **Quaid-i-Azam University** (GPA: 3.91).\n- **FSc Pre-Engineering** (90% marks) & **Matriculation** (96.6% marks).`;
-    }
-
-    if (lower.includes('experience') || lower.includes('work') || lower.includes('job') || lower.includes('colabs') || lower.includes('entracloud')) {
-      let resp = `Here is a summary of my professional experience:\n\n`;
-      experienceData.forEach((exp) => {
-        resp += `- **${exp.position}** at **${exp.company}** (${exp.date})\n`;
-      });
-      return resp;
-    }
-
-    if (lower.includes('award') || lower.includes('certificate') || lower.includes('icpc') || lower.includes('winner')) {
-      return `My top achievements and certifications:\n\n- 🥇 **1st Position** - FAST-NUCES Idea Competition (NeuroSecure System)\n- 🎗️ **Round II Qualifier** - ICPC 2026\n- 🎗️ **3rd Position** - Vine-a-thon (Google Developer Competition)\n- 📜 **Verified Freelancer** (PSEB)\n- 📜 **Git & GitHub** (Google / Coursera)\n- 📜 **AWS Machine Learning Foundations**`;
-    }
-
-    return `I couldn't find that specific detail in Bilal's portfolio. Feel free to ask me about my **skills**, **projects** (like NeuroHire, Comfort Studio UK, or Career ProServe), **education** at FAST-NUCES, **work experience**, or **contact information**!`;
+    }, 450);
   };
 
   const renderMarkdown = (text) => {
@@ -106,11 +66,12 @@ export default function FloatingChatbot() {
     let html = text
       .replace(/&/g, '&amp;')
       .replace(/</g, '&lt;')
-      .replace(/>/g, '&gt;');
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
 
     html = html.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
     html = html.replace(/\*(.*?)\*/g, '<em>$1</em>');
-    html = html.replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer" style="color:var(--primary);text-decoration:underline;">$1</a>');
+    html = html.replace(/\[([^\]]+)\]\(((?:https?:\/\/|mailto:|tel:|\/(?!\/))[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer" style="color:var(--primary);text-decoration:underline;">$1</a>');
     html = html.replace(/\n/g, '<br>');
     return html;
   };
@@ -209,8 +170,10 @@ export default function FloatingChatbot() {
             type="text"
             className="chat-widget-input"
             id="chat-widget-input"
+            ref={inputRef}
             placeholder="Ask anything..."
             autoComplete="off"
+            maxLength={1000}
             value={inputVal}
             onChange={(e) => setInputVal(e.target.value)}
             onKeyDown={(e) => {

@@ -19,7 +19,7 @@ export default function EducationPage() {
       <EducationSection />
 
       {/* TA & Research Breakdown */}
-      <section className="section" style={{ background: '#ffffff', padding: '4rem 0' }}>
+      <section className="section" style={{ background: 'transparent', padding: '4rem 0' }}>
         <div className="container">
           <SectionTitle
             icon="fas fa-atom"
@@ -29,24 +29,24 @@ export default function EducationPage() {
 
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '2rem' }}>
             {/* TA Card */}
-            <div style={{ background: '#f8fafc', padding: '2rem', borderRadius: '16px', border: '1px solid #e2e8f0' }}>
+            <div style={{ background: 'var(--card)', padding: '2rem', borderRadius: '16px', border: '1px solid var(--border)' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', marginBottom: '1.25rem' }}>
-                <div style={{ width: '45px', height: '45px', borderRadius: '10px', background: '#e0e7ff', color: '#4f46e5', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1.2rem' }}>
+                <div style={{ width: '45px', height: '45px', borderRadius: '10px', background: 'rgba(139,125,255,0.16)', color: '#a5b4fc', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1.2rem' }}>
                   <i className="fas fa-chalkboard-teacher"></i>
                 </div>
                 <div>
-                  <h3 style={{ fontSize: '1.2rem', fontWeight: 700, color: '#0f172a', margin: 0 }}>
+                  <h3 style={{ fontSize: '1.2rem', fontWeight: 700, color: 'var(--foreground)', margin: 0 }}>
                     Teaching Assistant (TA)
                   </h3>
-                  <span style={{ fontSize: '0.85rem', color: '#64748b' }}>FAST NUCES (2023 - 2026)</span>
+                  <span style={{ fontSize: '0.85rem', color: 'var(--muted-foreground)' }}>FAST NUCES (2023 - 2026)</span>
                 </div>
               </div>
-              <p style={{ color: '#475569', fontSize: '0.95rem', lineHeight: 1.6, marginBottom: '1rem' }}>
+              <p style={{ color: 'var(--muted-foreground)', fontSize: '0.95rem', lineHeight: 1.6, marginBottom: '1rem' }}>
                 Assisted faculty in conducting lab sessions, grading coursework, and mentoring students across 7 core computer science and mathematical subjects:
               </p>
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem' }}>
                 {['Information Security', 'Automata Theory', 'Numerical Computing', 'Linear Algebra', 'Calculus', 'Business Math'].map((course, idx) => (
-                  <span key={idx} style={{ background: '#ffffff', border: '1px solid #cbd5e1', padding: '0.25rem 0.65rem', borderRadius: '6px', fontSize: '0.8rem', color: '#334155' }}>
+                  <span key={idx} style={{ background: 'var(--surface-2)', border: '1px solid var(--border)', padding: '0.25rem 0.65rem', borderRadius: '6px', fontSize: '0.8rem', color: 'var(--muted-foreground)' }}>
                     {course}
                   </span>
                 ))}
@@ -54,19 +54,19 @@ export default function EducationPage() {
             </div>
 
             {/* Research Card */}
-            <div style={{ background: '#f8fafc', padding: '2rem', borderRadius: '16px', border: '1px solid #e2e8f0' }}>
+            <div style={{ background: 'var(--card)', padding: '2rem', borderRadius: '16px', border: '1px solid var(--border)' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', marginBottom: '1.25rem' }}>
-                <div style={{ width: '45px', height: '45px', borderRadius: '10px', background: '#fce7f3', color: '#db2777', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1.2rem' }}>
+                <div style={{ width: '45px', height: '45px', borderRadius: '10px', background: 'rgba(255,95,162,0.16)', color: '#f9a8d4', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1.2rem' }}>
                   <i className="fas fa-microscope"></i>
                 </div>
                 <div>
-                  <h3 style={{ fontSize: '1.2rem', fontWeight: 700, color: '#0f172a', margin: 0 }}>
+                  <h3 style={{ fontSize: '1.2rem', fontWeight: 700, color: 'var(--foreground)', margin: 0 }}>
                     Research Assistant (RA)
                   </h3>
-                  <span style={{ fontSize: '0.85rem', color: '#64748b' }}>FAST NUCES Research Lab</span>
+                  <span style={{ fontSize: '0.85rem', color: 'var(--muted-foreground)' }}>FAST NUCES Research Lab</span>
                 </div>
               </div>
-              <p style={{ color: '#475569', fontSize: '0.95rem', lineHeight: 1.6, marginBottom: '1rem' }}>
+              <p style={{ color: 'var(--muted-foreground)', fontSize: '0.95rem', lineHeight: 1.6, marginBottom: '1rem' }}>
                 Engineered ML data pipelines for processing LIGO/Virgo gravitational-wave datasets using Python, PyTorch, and TensorFlow for signal classification and anomaly detection.
               </p>
             </div>

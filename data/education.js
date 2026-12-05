@@ -9,6 +9,7 @@ export const educationData = [
     campusImage: "/logos/fastcfd_image.jpeg",
     summary: "Computer science training centered on AI systems, scalable software, databases, and modern web engineering.",
     metas: [
+      { label: "Key Result", value: "Dean's List of Honors · CGPA 3+" },
       { label: "Focus", value: "AI, systems, software design" },
       { label: "Strength", value: "Problem solving at scale" },
       { label: "Outcome", value: "Engineering discipline" }

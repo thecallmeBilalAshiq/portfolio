@@ -16,14 +16,6 @@
         }
 
         :root {
-            /* Color Variables */
-            --primary: #6c63ff;
-            --primary-dark: #5a52d9;
-            --secondary: #ff6584;
-            --accent: #43cea2;
-            --accent-gradient: linear-gradient(to right, #43cea2, #185a9d);
-            --dark: #0a192f;
-            --darker: #020c1b;
             /* Mission control: cyan, electric blue and violet on deep navy */
             color-scheme: dark;
             --primary: #60a5fa;
@@ -37,22 +29,9 @@
             --dark: #040712;
             --darker: #02040b;
             --light: #f8f9fa;
-            --gray: #8892b0;
-            --light-gray: #ccd6f6;
             --gray: #94a3c4;
             --light-gray: #dbe6ff;
 
-            /* Theme Variables - Light */
-            --background: #ffffff;
-            --foreground: #0a192f;
-            --card: #ffffff;
-            --card-foreground: #0a192f;
-            --border: rgba(0, 0, 0, 0.1);
-            --shadow: rgba(0, 0, 0, 0.1);
-            --shadow-lg: 0 10px 30px rgba(0, 0, 0, 0.1);
-            --shadow-hover: 0 20px 40px rgba(0, 0, 0, 0.15);
-            --muted: #f1f5f9;
-            --muted-foreground: #64748b;
             --background: #040712;
             --foreground: #eef4ff;
             --card: rgba(10, 18, 40, 0.7);
@@ -91,12 +70,12 @@
         }
 
         body {
-            font-family: "Times New Roman", Georgia, Cambria, serif;
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
             color: var(--foreground);
             background-color: var(--background);
             line-height: 1.65;
             overflow-x: hidden;
-            background-image: radial-gradient(rgba(108, 99, 255, 0.03) 1px, transparent 0);
+            background-image: radial-gradient(rgba(167, 139, 250, 0.03) 1px, transparent 0);
             background-size: 28px 28px;
         }
 
@@ -108,7 +87,7 @@
         h6,
         .section-title,
         .subsection-title {
-            font-family: "Times New Roman", Georgia, Cambria, serif;
+            font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
             font-weight: 700;
             color: var(--foreground);
             letter-spacing: -0.2px;
@@ -125,7 +104,7 @@
         .skill-category-title,
         .about-card-title,
         .volunteer-role {
-            font-family: "Times New Roman", Georgia, Cambria, serif;
+            font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
             font-weight: 600;
         }
 
@@ -1140,7 +1119,7 @@
         }
 
         .section-bg-muted {
-            background-color: var(--muted);
+            background-color: color-mix(in srgb, var(--muted) 55%, transparent);
         }
 
         .section-title-container {
@@ -4062,14 +4041,7 @@
                 font-size: clamp(1.8rem, 3.5vw, 2rem);
             }
 
-            .about-image-wrapper {
-                width: 320px;
-                height: 400px;
-            }
 
-            .experience-container {
-                grid-template-columns: repeat(3, 1fr);
-            }
 
             .projects-grid {
                 grid-template-columns: repeat(3, 1fr);
@@ -4082,29 +4054,10 @@
                 padding: 0 1.5rem;
             }
 
-            .certs-awards-grid {
-                grid-template-columns: 1fr;
-                gap: 2.5rem;
-            }
 
-            .about-grid {
-                grid-template-columns: 1fr;
-                gap: 2.5rem;
-            }
 
-            .about-image-wrapper {
-                margin: 0 auto;
-            }
 
-            .about-content {
-                text-align: center;
-            }
 
-            .about-heading::after {
-                width: 80%;
-                left: 50%;
-                transform: translateX(-50%);
-            }
         }
 
         @media (max-width: 992px) {
@@ -4153,41 +4106,19 @@
                 aspect-ratio: 4 / 3;
             }
 
-            .experience-container {
-                grid-template-columns: repeat(2, 1fr);
-            }
 
             .projects-grid {
                 grid-template-columns: repeat(2, 1fr);
             }
 
-            .contact-grid {
-                grid-template-columns: 1fr;
-                gap: 3rem;
-            }
 
-            .footer-content {
-                grid-template-columns: 1fr;
-                gap: 2rem;
-                text-align: center;
-            }
 
-            .footer-description {
-                margin: 0 auto 2rem;
-            }
 
             .footer-social {
                 justify-content: center;
             }
 
-            .footer-heading::after {
-                left: 50%;
-                transform: translateX(-50%);
-            }
 
-            .footer-link {
-                justify-content: center;
-            }
         }
 
         /* Mobile Viewports (<= 768px - iPad Mini, Mobile) */
@@ -4359,32 +4290,11 @@
                 height: 240px;
             }
 
-            .about-cards {
-                grid-template-columns: 1fr;
-            }
 
-            .about-image-wrapper {
-                width: min(100%, 280px);
-                height: 330px;
-            }
 
-            .about-text-block {
-                padding: 1.25rem 1rem;
-            }
 
-            .about-heading {
-                font-size: 1.5rem;
-            }
 
-            .terminal-widget {
-                margin: 2rem 0 0;
-            }
 
-            .terminal-body {
-                padding: 1rem;
-                height: 260px;
-                font-size: 0.8rem;
-            }
 
             .project-filters {
                 gap: 0.5rem;
@@ -4412,12 +4322,6 @@
                 padding: 1.25rem 1rem;
             }
 
-            .contact-info-icon {
-                width: 3rem;
-                height: 3rem;
-                font-size: 1.25rem;
-                margin-right: 1rem;
-            }
 
             .chat-widget-container {
                 bottom: 85px;
@@ -4466,10 +4370,6 @@
                 font-size: 1.6rem;
             }
 
-            .about-carousel-item {
-                width: 170px;
-                height: 220px;
-            }
 
             .skill-badge {
                 padding: 0.5rem 0.9rem;
@@ -4480,24 +4380,9 @@
                 padding: 1rem;
             }
 
-            .project-links {
-                flex-direction: column;
-                gap: 0.5rem;
-            }
 
-            .project-link {
-                width: 100%;
-                justify-content: center;
-                min-height: 42px;
-            }
 
-            .education-card-surface {
-                padding: 1rem;
-            }
 
-            .education-heading-group h3 {
-                font-size: 1.15rem;
-            }
         }
 
         /* 320px Breakpoint (Ultra-Small Mobile) */
@@ -4523,29 +4408,10 @@
                 font-size: 0.72rem;
             }
 
-            .experience-card-inner {
-                padding: 1.25rem 1rem;
-            }
 
-            .education-card {
-                padding-left: 2.5rem !important;
-            }
 
-            .education-timeline::before,
-            .education-timeline::after {
-                left: 14px;
-            }
 
-            .education-card::before,
-            .education-card:nth-child(even)::before {
-                left: 5px !important;
-            }
 
-            .education-card::after,
-            .education-card:nth-child(even)::after {
-                left: 14px !important;
-                width: 1rem !important;
-            }
         }
 
         /* Reduced Motion Accessibility */
@@ -4570,7 +4436,7 @@
             transform: none;
             width: 48px;
             height: 48px;
-            background: linear-gradient(135deg, var(--primary), #43cea2);
+            background: linear-gradient(135deg, var(--primary), #60a5fa);
             color: white;
             border: 1px solid rgba(255, 255, 255, 0.2);
             border-radius: 14px;
@@ -4579,7 +4445,7 @@
             align-items: center;
             justify-content: center;
             font-size: 16px;
-            box-shadow: 0 8px 24px rgba(108, 99, 255, 0.35);
+            box-shadow: 0 8px 24px rgba(167, 139, 250, 0.35);
             z-index: 1000;
             transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
         }
@@ -4587,7 +4453,7 @@
         #scrollToTopBtn:hover {
             background: linear-gradient(135deg, var(--primary-dark), var(--primary));
             transform: translateY(-4px) scale(1.08);
-            box-shadow: 0 12px 28px rgba(108, 99, 255, 0.5);
+            box-shadow: 0 12px 28px rgba(167, 139, 250, 0.5);
         }
 
         /* 3D Glowing Gradient Section Headings */
@@ -4595,10 +4461,10 @@
             font-size: 2.75rem !important;
             font-weight: 800 !important;
             text-align: center;
-            background: linear-gradient(135deg, #6c63ff 0%, #ff4b8b 50%, #43cea2 100%);
+            background: linear-gradient(135deg, #a78bfa 0%, #22d3ee 50%, #60a5fa 100%);
             -webkit-background-clip: text !important;
             -webkit-text-fill-color: transparent !important;
-            filter: drop-shadow(0 4px 12px rgba(108, 99, 255, 0.3));
+            filter: drop-shadow(0 4px 12px rgba(167, 139, 250, 0.3));
             letter-spacing: -0.5px;
             position: relative;
             display: inline-block;
@@ -4971,6 +4837,55 @@
    tilt, parallax), SkillsGlobe. Motion is transform/opacity only.
    ========================================================================== */
 
+/* ---- base ---- */
+.universe-3d {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: -1;
+    pointer-events: none;
+    background: radial-gradient(ellipse 80% 60% at 35% 25%, #0b1636, #040712 70%); /* until WebGL paints */
+}
+html { scrollbar-color: #1e3a6e #040712; }
+::selection { background: rgba(34, 211, 238, 0.35); color: #fff; }
+body { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+.container { max-width: 1280px; }
+
+/* ---- type: technical sans headings, mono labels, Inter body ---- */
+h1, h2, h3, h4, h5, h6, .section-title, .subsection-title, .card-title, .experience-title, .education-title,
+.project-title, .award-title, .certificate-title, .skill-category-title, .about-card-title, .volunteer-role {
+    font-family: var(--font-head);
+    letter-spacing: -0.015em;
+}
+.skill-pill, .experience-date, .filter-btn {
+    font-family: var(--font-mono);
+    letter-spacing: 0;
+}
+.skill-pill { font-size: 0.72rem; }
+
+/* ---- one section rhythm everywhere ---- */
+.section, .projects-section, .skills-section, .volunteer-section, .gallery-marquee-section {
+    padding: clamp(3.5rem, 7vw, 5.5rem) 0;
+}
+.section-title-container { margin-bottom: 2.75rem !important; text-align: center; }
+
+.shiny-3d-title {
+    font-family: var(--font-head) !important;
+    font-weight: 700 !important;
+    font-size: clamp(2rem, 3.8vw, 3rem) !important;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    margin-bottom: 0.9rem;
+    padding-bottom: 0.05em;
+    background: linear-gradient(100deg, #ffffff 0%, #d6ecff 40%, #67e8f9 75%, #a78bfa 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    filter: none;
+}
+.shiny-3d-title i, .shiny-3d-title .education-title-icon, .section-title::after { display: none !important; }
+.section-description { max-width: 620px; margin: 0 auto; color: var(--muted-foreground); line-height: 1.7; }
+
 /* astronauts */
 .astronaut { display: block; width: 100%; height: auto; overflow: visible; }
 .astronaut .astro-wave { transform-origin: 82px 126px; animation: astroWave 2.4s ease-in-out infinite alternate; }
@@ -5006,6 +4921,44 @@
 @keyframes crew2 { from { transform: translate(108vw, 16vh); } to { transform: translate(-12vw, 11vh); } }
 @keyframes crew3 { from { transform: translate(-16vw, 4vh); } to { transform: translate(116vw, 9vh); } }
 @keyframes tumble { to { transform: rotate(360deg); } }
+
+/* ---- buttons ---- */
+.btn-pulse-glow { animation: none; }
+.btn-primary { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 12px 30px -12px rgba(37, 99, 235, 0.8); }
+.btn-primary:hover { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 16px 40px -12px rgba(34, 211, 238, 0.75); }
+.btn-outline { background: rgba(34, 211, 238, 0.04); color: #e0f2fe; border: 1px solid rgba(103, 232, 249, 0.35); box-shadow: none; }
+.btn-outline:hover { background: rgba(34, 211, 238, 0.12); border-color: #67e8f9; color: #fff; box-shadow: 0 0 28px -8px rgba(34, 211, 238, 0.6); }
+.intro-video-btn { background: rgba(10, 18, 40, 0.7); border: 1px solid rgba(103, 232, 249, 0.3); box-shadow: 0 12px 28px -14px rgba(0, 0, 0, 0.8); }
+.intro-video-btn:hover { background: rgba(34, 211, 238, 0.12); box-shadow: 0 0 28px -8px rgba(34, 211, 238, 0.6); }
+.filter-btn { font-size: 0.78rem; }
+
+/* ---- surfaces: dark navy glass with a cyan hairline ---- */
+.about-card, .project-card, .skill-3d-card-inner, .certificate-card, .award-card,
+.volunteer-card, .experience-card, .edu-card,
+.about-text-block, .featured-ai-card .skill-3d-card-inner {
+    background: linear-gradient(180deg, rgba(14, 24, 52, 0.72) 0%, rgba(6, 11, 26, 0.78) 100%);
+    border: 1px solid rgba(125, 211, 252, 0.13);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 26px 50px -34px rgba(0, 0, 0, 0.95);
+}
+.about-card:hover, .project-card:hover, .experience-card:hover,
+.about-text-block:hover,
+.skill-3d-card:hover .skill-3d-card-inner, .certificate-card:hover,
+.award-card:hover, .volunteer-card:hover,
+.edu-card:hover {
+    border-color: rgba(103, 232, 249, 0.45);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 0 0 1px rgba(34, 211, 238, 0.12), 0 30px 60px -30px rgba(34, 211, 238, 0.4);
+}
+.glare3d {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    z-index: 5;
+    opacity: 0;
+    transition: opacity 0.35s ease;
+    background: radial-gradient(circle at var(--gx, 50%) var(--gy, 50%), rgba(103, 232, 249, 0.12), transparent 55%);
+}
+.tilting > .glare3d { opacity: 1; }
 
 /* ---- scroll reveal: quick, so content is never late ---- */
 html.fx3d .reveal-3d {

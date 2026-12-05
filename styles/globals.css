@@ -4937,3 +4937,45 @@
 
 
 
+  /* ==========================================================================
+   MISSION CONTROL DESIGN LAYER
+   Universe3D (aurora + warp stars), SpaceCrew + Astronaut, Depth3D (reveals,
+   tilt, parallax), SkillsGlobe. Motion is transform/opacity only.
+   ========================================================================== */
+
+/* astronauts */
+.astronaut { display: block; width: 100%; height: auto; overflow: visible; }
+.astronaut .astro-wave { transform-origin: 82px 126px; animation: astroWave 2.4s ease-in-out infinite alternate; }
+.astronaut .astro-light { animation: blink 1.8s ease-in-out infinite; }
+.astronaut .astro-bar { transform-origin: 97px 152px; animation: astroBar 2.6s ease-in-out infinite alternate; }
+@keyframes astroWave { from { transform: rotate(-8deg); } to { transform: rotate(14deg); } }
+@keyframes astroBar { from { transform: scaleX(0.3); } to { transform: scaleX(1.85); } }
+.hero-astronaut {
+    position: absolute;
+    z-index: 4;
+    width: clamp(110px, 11vw, 160px);
+    left: -15%;
+    bottom: 10%;
+    pointer-events: none;
+    filter: drop-shadow(0 18px 22px rgba(0, 0, 0, 0.55));
+    will-change: transform;
+    animation: astroFloat 9s ease-in-out infinite;
+}
+@keyframes astroFloat {
+    0%, 100% { transform: translate(0, 0) rotate(-8deg); }
+    50% { transform: translate(10px, -18px) rotate(6deg); }
+}
+.space-crew { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
+.crew { position: absolute; top: 0; left: 0; will-change: transform; }
+.crew > * { animation: tumble 26s linear infinite; }
+/* they travel along the top and bottom edges so they never sit on top of text */
+.crew-1 { width: 72px; opacity: 0.6; animation: crew1 100s linear infinite; animation-delay: -30s; }
+.crew-2 { width: 46px; opacity: 0.45; animation: crew2 130s linear infinite; animation-delay: -90s; }
+.crew-2 > * { animation-duration: 34s; animation-direction: reverse; }
+.crew-3 { width: 96px; opacity: 0.5; animation: crew3 160s linear infinite; animation-delay: -60s; }
+.crew-3 > * { animation-duration: 70s; }
+@keyframes crew1 { from { transform: translate(-12vw, 86vh); } to { transform: translate(112vw, 78vh); } }
+@keyframes crew2 { from { transform: translate(108vw, 16vh); } to { transform: translate(-12vw, 11vh); } }
+@keyframes crew3 { from { transform: translate(-16vw, 4vh); } to { transform: translate(116vw, 9vh); } }
+@keyframes tumble { to { transform: rotate(360deg); } }
+

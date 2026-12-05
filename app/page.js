@@ -16,7 +16,6 @@ import FooterSection from '@/sections/FooterSection';
 import CustomCursor from '@/components/CustomCursor';
 import ScrollToTop from '@/components/ScrollToTop';
 import FloatingChatbot from '@/components/FloatingChatbot';
-import BackgroundCanvas from '@/components/BackgroundCanvas';
 import ScrollProgress from '@/components/ScrollProgress';
 import Lenis from 'lenis';
 
@@ -68,7 +67,6 @@ export default function Home() {
   return (
     <main className="main-content">
       <ScrollProgress />
-      <BackgroundCanvas />
       <CustomCursor />
       <Navbar />
 

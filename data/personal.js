@@ -73,5 +73,10 @@ export const personalInfo = {
     { src: "/gallery/Winning%20NeuroSecure%20Team.jpeg", alt: "Bilal Ashiq with Winning AI Team", aspect: "landscape" },
     { src: "/gallery/Verified%20freelancer%20of%20pakistan.jpeg", alt: "Bilal Ashiq Verified Freelancer", aspect: "portrait" },
     { src: "/gallery/COLABS%20PK%20Team%20at%20ZORO%20Lahore.jpeg", alt: "Bilal Ashiq with COLABS Team", aspect: "landscape" }
-  ]
+  ],
+  careerGoals: {
+    objective: "To leverage state-of-the-art AI architectures, large language model diagnostics, and robust backend engineering to build intelligent software platforms that solve critical enterprise challenges.",
+    mission: "Bridging the gap between cutting-edge academic artificial intelligence research and user-centric software applications through clean code, scalable system design, and rigorous performance testing.",
+    vision: "Pioneering autonomous AI agents and multimodal systems that enhance human productivity, improve healthcare diagnostic accuracy, and democratize access to high-tier educational tools."
+  }
 };

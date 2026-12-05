@@ -12,7 +12,6 @@ import ContactSection from '@/sections/ContactSection';
 import FooterSection from '@/sections/FooterSection';
 import CustomCursor from '@/components/CustomCursor';
 import ScrollToTop from '@/components/ScrollToTop';
-import FloatingChatbot from '@/components/FloatingChatbot';
 import ScrollProgress from '@/components/ScrollProgress';
 
 export default function Home() {
@@ -36,7 +35,6 @@ export default function Home() {
       <FooterSection />
 
       <ScrollToTop />
-      <FloatingChatbot />
     </main>
   );
 }

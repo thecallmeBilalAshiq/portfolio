@@ -1,6 +1,5 @@
 import SectionTitle from '@/components/SectionTitle';
-import SkillCard from '@/components/SkillCard';
-import { skillsData } from '@/data/skills';
+import SkillsGlobe from '@/components/SkillsGlobe';
 
 export default function SkillsSection() {
   return (
@@ -12,11 +11,7 @@ export default function SkillsSection() {
           title="Technical Skills & Proficiencies"
         />
 
-        <div className="skills-3d-grid">
-          {skillsData.map((category, idx) => (
-            <SkillCard key={idx} category={category} />
-          ))}
-        </div>
+        <SkillsGlobe />
       </div>
     </section>
   );

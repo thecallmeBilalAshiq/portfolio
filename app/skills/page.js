@@ -4,6 +4,7 @@ import FooterSection from '@/sections/FooterSection';
 import ScrollToTop from '@/components/ScrollToTop';
 import CustomCursor from '@/components/CustomCursor';
 import SectionTitle from '@/components/SectionTitle';
+import { softSkills } from '@/data/skills';
 
 export const metadata = {
   title: 'Skills & Tech Stack | Muhammad Bilal Ashiq',
@@ -19,7 +20,7 @@ export default function SkillsPage() {
       <SkillsSection />
 
       {/* Soft Skills Section */}
-      <section className="section" style={{ background: '#f8fafc', padding: '4rem 0' }}>
+      <section className="section" style={{ background: 'transparent', padding: '4rem 0' }}>
         <div className="container">
           <SectionTitle
             icon="fas fa-users-cog"
@@ -28,29 +29,24 @@ export default function SkillsPage() {
           />
 
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '1.5rem' }}>
-            {[
-              { icon: 'fas fa-brain', title: 'Problem Solving', desc: 'Formulating efficient algorithmic strategies for complex problems.' },
-              { icon: 'fas fa-users', title: 'Team Leadership', desc: 'Directing development teams, managing student societies, and mentoring.' },
-              { icon: 'fas fa-comments', title: 'Technical Communication', desc: 'Translating deep AI concepts into clear executive presentations.' },
-              { icon: 'fas fa-clock', title: 'Project Management', desc: 'Prioritizing deliverables, agile sprints, and operational efficiency.' }
-            ].map((skill, idx) => (
+            {softSkills.map((skill, idx) => (
               <div
                 key={idx}
                 style={{
-                  background: '#ffffff',
+                  background: 'var(--card)',
                   padding: '1.5rem',
                   borderRadius: '12px',
-                  border: '1px solid #e2e8f0',
+                  border: '1px solid var(--border)',
                   boxShadow: '0 4px 6px -1px rgba(0,0,0,0.05)'
                 }}
               >
                 <div style={{ fontSize: '1.5rem', color: '#6366f1', marginBottom: '0.75rem' }}>
                   <i className={skill.icon}></i>
                 </div>
-                <h4 style={{ fontSize: '1.1rem', fontWeight: 700, color: '#0f172a', marginBottom: '0.5rem' }}>
+                <h4 style={{ fontSize: '1.1rem', fontWeight: 700, color: 'var(--foreground)', marginBottom: '0.5rem' }}>
                   {skill.title}
                 </h4>
-                <p style={{ fontSize: '0.9rem', color: '#64748b', lineHeight: 1.5, margin: 0 }}>
+                <p style={{ fontSize: '0.9rem', color: 'var(--muted-foreground)', lineHeight: 1.5, margin: 0 }}>
                   {skill.desc}
                 </p>
               </div>

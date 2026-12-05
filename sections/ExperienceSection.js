@@ -15,7 +15,7 @@ export default function ExperienceSection() {
         <div className="experience-section-wrapper">
           <div className="experience-container">
             {experienceData.map((item, idx) => (
-              <ExperienceCard key={idx} item={item} />
+              <ExperienceCard key={idx} item={item} index={idx} />
             ))}
           </div>
         </div>

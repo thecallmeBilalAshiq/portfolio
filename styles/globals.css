@@ -4960,6 +4960,13 @@ h1, h2, h3, h4, h5, h6, .section-title, .subsection-title, .card-title, .experie
 }
 .tilting > .glare3d { opacity: 1; }
 
+/* ---- cursor: a cyan point with a reticle ---- */
+.cursor { width: 7px; height: 7px; background-color: #67e8f9; opacity: 1; mix-blend-mode: normal; box-shadow: 0 0 10px #22d3ee; }
+.cursor-follower { width: 32px; height: 32px; border: 1px solid rgba(103, 232, 249, 0.5); opacity: 1; }
+@media (hover: none) {
+    .cursor, .cursor-follower { display: none; }
+}
+
 /* ---- scroll reveal: quick, so content is never late ---- */
 html.fx3d .reveal-3d {
     opacity: 0;

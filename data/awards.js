@@ -9,7 +9,7 @@ export const awardsData = [
     description: "Secured first place for presenting and pitching \"NeuroSecure\" — a real-time AI privacy system leveraging OpenCV, YOLO, and MediaPipe to block shoulder-surfing threats."
   },
   {
-    badge: "Dean List of Honors",
+    badge: "Dean's List",
     logo: "/logos/fast_logo.png",
     icon: "fas fa-medal",
     iconColor: "#43cea2",
@@ -30,9 +30,18 @@ export const awardsData = [
   {
     badge: "Round II",
     icon: "fas fa-code",
-    iconColor: "#FFD700",
+    iconColor: "#38bdf8", // distinct from the winner's gold
     title: "Round II Qualifier - ICPC 2026",
     org: "International Collegiate Programming Contest",
     description: "Successfully advanced to the second regional round of the prestigious global algorithmic problem-solving competition."
+  },
+  {
+    badge: "Company Partner",
+    logo: "/logos/fast_logo.png",
+    icon: "fas fa-handshake",
+    iconColor: "#a78bfa",
+    title: "Certificate of Participation - JOB FAIR 2025",
+    org: "FAST-NUCES · CFD (2 times) & Islamabad",
+    description: "Received Certificates of Participation at JOB FAIR 2025, twice at FAST CFD and once at FAST Islamabad, as a Company Partner (Guest) of FAST-NUCES."
   }
 ];

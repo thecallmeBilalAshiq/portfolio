@@ -1,96 +1,54 @@
+import Link from 'next/link';
+
+// "/#section" so the links work from every page, not just the home page
+const LINKS = [
+  ['Home', '/#home'],
+  ['About', '/#about'],
+  ['Experience', '/#experience'],
+  ['Projects', '/#projects'],
+  ['Skills', '/#skills'],
+  ['Gallery', '/gallery'],
+  ['Contact', '/#contact'],
+];
+const SOCIAL = [
+  ['GitHub', 'https://github.com/thecallmeBilalAshiq', 'fab fa-github'],
+  ['LinkedIn', 'https://www.linkedin.com/in/bilal-ashiq/', 'fab fa-linkedin-in'],
+  ['Medium', 'https://medium.com/@metheBilalAshiq', 'fab fa-medium-m'],
+  ['YouTube', 'https://www.youtube.com/@bilalhonyaar', 'fab fa-youtube'],
+];
+
+// The footer as a planet's horizon seen from orbit.
 export default function FooterSection() {
   return (
     <footer className="footer">
-      <div className="container">
-        <div className="footer-content">
-          <div>
-            <div className="footer-brand">
-              Bilal<span className="text-gradient">Ashiq</span>
-            </div>
-            <p className="footer-description">
-              Software Developer | Full Stack Engineer | Problem Solver | Passionate about creating elegant
-              solutions to complex problems
-            </p>
-            <div className="footer-social">
-              <a
-                href="https://github.com/thecallmeBilalAshiq"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="footer-social-link"
-              >
-                <i className="fab fa-github"></i>
-              </a>
-              <a
-                href="https://www.linkedin.com/in/bilal-ashiq/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="footer-social-link"
-              >
-                <i className="fab fa-linkedin-in"></i>
-              </a>
-              <a
-                href="https://medium.com/@metheBilalAshiq"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="footer-social-link"
-              >
-                <i className="fab fa-medium-m"></i>
-              </a>
-              <a
-                href="https://www.youtube.com/@bilalhonyaar"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="footer-social-link"
-              >
-                <i className="fab fa-youtube"></i>
-              </a>
-            </div>
-          </div>
+      <div className="footer-horizon" aria-hidden="true"></div>
+      <div className="container footer-inner">
+        <Link href="/" className="footer-wordmark">
+          Bilal<span>Ashiq</span>
+        </Link>
+        <p className="footer-tag">Software, web &amp; AI, built end to end.</p>
 
-          <div>
-            <h3 className="footer-heading">Quick Links</h3>
-            <div className="footer-links">
-              <a href="#home" className="footer-link">
-                <i className="fas fa-chevron-right"></i> Home
-              </a>
-              <a href="#about" className="footer-link">
-                <i className="fas fa-chevron-right"></i> About
-              </a>
-              <a href="#education" className="footer-link">
-                <i className="fas fa-chevron-right"></i> Education
-              </a>
-              <a href="#experience" className="footer-link">
-                <i className="fas fa-chevron-right"></i> Experience
-              </a>
-              <a href="#projects" className="footer-link">
-                <i className="fas fa-chevron-right"></i> Projects
-              </a>
-              <a href="#contact" className="footer-link">
-                <i className="fas fa-chevron-right"></i> Contact
-              </a>
-            </div>
-          </div>
+        <nav className="footer-nav" aria-label="Footer">
+          {LINKS.map(([label, href]) => (
+            <Link key={label} href={href}>
+              {label}
+            </Link>
+          ))}
+        </nav>
 
-          <div>
-            <h3 className="footer-heading">Contact Info</h3>
-            <div className="footer-links">
-              <a href="mailto:methebilalashiq@gmail.com" className="footer-link">
-                <i className="fas fa-envelope"></i> methebilalashiq@gmail.com
-              </a>
-              <a href="tel:+923088660209" className="footer-link">
-                <i className="fas fa-phone"></i> +92 308 866 0209
-              </a>
-              <a href="#" className="footer-link">
-                <i className="fas fa-map-marker-alt"></i> Lahore, Pakistan
-              </a>
-            </div>
-          </div>
+        <div className="footer-social">
+          {SOCIAL.map(([label, href, icon]) => (
+            <a key={label} href={href} target="_blank" rel="noopener noreferrer" aria-label={label}>
+              <i className={icon} aria-hidden="true"></i>
+            </a>
+          ))}
         </div>
 
         <div className="footer-bottom">
-          <p className="footer-copyright">
-            &copy; <span>{new Date().getFullYear()}</span> Muhammad Bilal Ashiq. All Rights Reserved.
-          </p>
+          <span>© {new Date().getFullYear()} Muhammad Bilal Ashiq. All rights reserved.</span>
+          <a href="#" className="footer-top">
+            Back to orbit <i className="fas fa-arrow-up" aria-hidden="true"></i>
+          </a>
         </div>
       </div>
     </footer>

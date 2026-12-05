@@ -1,6 +1,6 @@
 import '@/styles/globals.css';
-import Script from 'next/script';
 import Universe3D from '@/components/Universe3D';
+import Depth3D from '@/components/Depth3D';
 import SpaceCrew from '@/components/SpaceCrew';
 
 export const metadata = {
@@ -55,14 +55,12 @@ export default function RootLayout({ children }) {
           href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Sora:wght@400;600;700;800&family=Space+Grotesk:wght@500;700;800&display=swap"
           rel="stylesheet"
         />
-        <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
-        <link rel="stylesheet" href="https://unpkg.com/lenis@1.1.18/dist/lenis.css" />
       </head>
       <body>
         <Universe3D />
         <SpaceCrew />
+        <Depth3D />
         {children}
-        <Script src="https://unpkg.com/aos@next/dist/aos.js" strategy="afterInteractive" />
       </body>
     </html>
   );

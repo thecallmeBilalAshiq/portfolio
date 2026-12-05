@@ -8,7 +8,8 @@ export const skillsData = [
       { name: "Java", icon: "fab fa-java", color: "#ED8B00" },
       { name: "C++", icon: "fas fa-code", color: "#00599C" },
       { name: "C#", icon: "fas fa-hashtag", color: "#239120" },
-      { name: "JavaScript", icon: "fab fa-js", color: "#F7DF1E", bg: "#000" }
+      { name: "JavaScript", icon: "fab fa-js", color: "#F7DF1E", bg: "#000" },
+      { name: "TypeScript", icon: "fas fa-code", color: "#3178C6" }
     ]
   },
   {
@@ -41,7 +42,8 @@ export const skillsData = [
     skills: [
       { name: "MongoDB", icon: "fas fa-leaf", color: "#47A248" },
       { name: "PostgreSQL", icon: "fas fa-database", color: "#4169E1" },
-      { name: "SQLite", icon: "fas fa-file-code", color: "#003B57" }
+      { name: "SQLite", icon: "fas fa-file-code", color: "#003B57" },
+      { name: "Google BigQuery", icon: "fas fa-magnifying-glass-chart", color: "#669DF6" }
     ]
   },
   {
@@ -61,12 +63,49 @@ export const skillsData = [
     ]
   },
   {
+    category: "DevOps & CI/CD",
+    icon: "fas fa-infinity",
+    accentClass: "devops-accent",
+    skills: [
+      { name: "Docker", icon: "fab fa-docker", color: "#2496ED" },
+      { name: "Docker Compose", icon: "fas fa-layer-group", color: "#2496ED" },
+      { name: "Git", icon: "fab fa-git-alt", color: "#F05032" },
+      { name: "GitHub", icon: "fab fa-github", color: "#E6EDF3" },
+      { name: "GitHub Actions (CI/CD)", icon: "fas fa-gears", color: "#2088FF" },
+      { name: "Vercel", icon: "fas fa-caret-up", color: "#FFFFFF" }
+    ]
+  },
+  {
+    category: "Analytics & Growth",
+    icon: "fas fa-chart-line",
+    accentClass: "growth-accent",
+    skills: [
+      { name: "Google Analytics 4 (GA4)", icon: "fas fa-chart-column", color: "#F9AB00" },
+      { name: "Google Search Console", icon: "fab fa-google", color: "#4285F4" },
+      { name: "PostHog", icon: "fas fa-chart-line", color: "#F54E00" },
+      { name: "Langfuse (LLM traces)", icon: "fas fa-timeline", color: "#A78BFA" },
+      { name: "Semrush", icon: "fas fa-magnifying-glass", color: "#FF642D" },
+      { name: "HubSpot", icon: "fab fa-hubspot", color: "#FF7A59" },
+      { name: "Customer.io", icon: "fas fa-envelope-open-text", color: "#34D399" }
+    ]
+  },
+  {
+    category: "Workflow & AI Dev",
+    icon: "fas fa-people-group",
+    accentClass: "workflow-accent",
+    skills: [
+      { name: "Claude Code", icon: "fas fa-terminal", color: "#D97757" },
+      { name: "AI-Assisted Development", icon: "fas fa-wand-magic-sparkles", color: "#C084FC" },
+      { name: "Linear", icon: "fas fa-list-check", color: "#5E6AD2" },
+      { name: "Slack", icon: "fab fa-slack", color: "#E01E5A" },
+      { name: "Notion", icon: "fas fa-book-open", color: "#E5E7EB" }
+    ]
+  },
+  {
     category: "Tools",
     icon: "fas fa-tools",
     accentClass: "tools-accent",
     skills: [
-      { name: "Git", icon: "fab fa-git-alt", color: "#F05032" },
-      { name: "Docker", icon: "fab fa-docker", color: "#2496ED" },
       { name: "Linux", icon: "fab fa-linux", color: "#FCC624" },
       { name: "n8n", icon: "fas fa-network-wired", color: "#FF6584" },
       { name: "Figma", icon: "fab fa-figma", color: "#F24E1E" },
@@ -77,4 +116,11 @@ export const skillsData = [
       { name: "Supabase", icon: "fas fa-bolt", color: "#3ECF8E" }
     ]
   }
+];
+
+export const softSkills = [
+  { icon: 'fas fa-brain', title: 'Problem Solving', desc: 'Formulating efficient algorithmic strategies for complex problems.' },
+  { icon: 'fas fa-users', title: 'Team Leadership', desc: 'Directing development teams, managing student societies, and mentoring.' },
+  { icon: 'fas fa-comments', title: 'Technical Communication', desc: 'Translating deep AI concepts into clear executive presentations.' },
+  { icon: 'fas fa-clock', title: 'Project Management', desc: 'Prioritizing deliverables, agile sprints, and operational efficiency.' }
 ];

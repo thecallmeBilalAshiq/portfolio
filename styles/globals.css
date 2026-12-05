@@ -1863,18 +1863,8 @@
 
 
 
-        /* Certificates & Awards Section */
-        .certs-awards-grid {
-            display: grid;
-            grid-template-columns: 1.1fr 0.9fr;
-            gap: 3rem;
-        }
 
         @media (max-width: 1024px) {
-            .certs-awards-grid {
-                grid-template-columns: 1fr;
-                gap: 3rem;
-            }
         }
 
         .subsection-title {
@@ -1909,136 +1899,17 @@
             height: 100%;
         }
 
-        .certificate-card-inner {
-            background: var(--card);
-            border-radius: 20px;
-            padding: 1.75rem;
-            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.04), 0 2px 8px rgba(108, 99, 255, 0.03);
-            border: 1px solid var(--border);
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            height: 100%;
-            transform-style: preserve-3d;
-            transition: border-color 0.35s ease, box-shadow 0.35s ease;
-            backdrop-filter: blur(10px);
-        }
 
-        
 
-        .certificate-card:hover .certificate-card-inner {
-            border-color: rgba(108, 99, 255, 0.4);
-            box-shadow: 0 20px 40px rgba(108, 99, 255, 0.15);
-        }
 
-        
 
-        .cert-header {
-            display: flex;
-            align-items: center;
-            gap: 1rem;
-            margin-bottom: 1.2rem;
-            transform: translateZ(20px);
-        }
 
-        .cert-logo-wrap {
-            width: 3.2rem;
-            height: 3.2rem;
-            border-radius: 14px;
-            background: rgba(108, 99, 255, 0.08);
-            border: 1px solid rgba(108, 99, 255, 0.15);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.4rem;
-            flex-shrink: 0;
-            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.06);
-            transition: transform 0.35s ease;
-        }
 
-        
 
-        .certificate-card:hover .cert-logo-wrap {
-            transform: scale(1.1) rotate(5deg);
-        }
 
-        .certificate-title {
-            font-size: 1.12rem;
-            font-weight: 700;
-            margin-bottom: 0.25rem;
-            color: var(--foreground);
-            letter-spacing: -0.01em;
-        }
 
-        .certificate-issuer {
-            display: flex;
-            align-items: center;
-            gap: 0.4rem;
-            color: var(--primary);
-            font-size: 0.85rem;
-            font-weight: 600;
-        }
 
-        .certificate-date {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.4rem;
-            margin-bottom: 0.9rem;
-            color: var(--muted-foreground);
-            font-size: 0.82rem;
-            font-weight: 500;
-            background: rgba(108, 99, 255, 0.05);
-            padding: 0.25rem 0.75rem;
-            border-radius: 50px;
-            width: fit-content;
-            transform: translateZ(15px);
-        }
 
-        
-
-        .certificate-details {
-            color: var(--muted-foreground);
-            font-size: 0.88rem;
-            margin-bottom: 1.5rem;
-            line-height: 1.55;
-            transform: translateZ(15px);
-        }
-
-        .certificate-link {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-            padding: 0.55rem 1.25rem;
-            background: linear-gradient(135deg, rgba(108, 99, 255, 0.1), rgba(67, 206, 162, 0.1));
-            color: var(--primary);
-            border-radius: 50px;
-            font-size: 0.84rem;
-            font-weight: 600;
-            transition: all 0.3s ease;
-            width: fit-content;
-            border: 1px solid rgba(108, 99, 255, 0.2);
-            transform: translateZ(20px);
-        }
-
-        
-
-        .certificate-link:hover {
-            background: var(--accent-gradient);
-            color: white;
-            transform: translateZ(30px) translateY(-3px);
-            box-shadow: 0 8px 20px rgba(108, 99, 255, 0.3);
-            border-color: transparent;
-        }
-
-        /* -------------------------------------
-           3D Awards Styling
-           ------------------------------------- */
-        .awards-list {
-            display: flex;
-            flex-direction: column;
-            gap: 1.75rem;
-            perspective: 1000px;
-        }
 
         .award-card {
             position: relative;
@@ -2047,126 +1918,19 @@
             border-radius: 20px;
         }
 
-        .award-card-inner {
-            background: var(--card);
-            border-radius: 20px;
-            padding: 1.75rem;
-            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.04);
-            border: 1px solid var(--border);
-            border-left: 4px solid var(--primary);
-            position: relative;
-            overflow: hidden;
-            transform-style: preserve-3d;
-            transition: border-color 0.35s ease, box-shadow 0.35s ease;
-        }
 
-        
 
-        .award-card:hover .award-card-inner {
-            border-color: var(--primary);
-            box-shadow: 0 18px 40px rgba(108, 99, 255, 0.18);
-        }
 
-        .award-top-row {
-            display: flex;
-            align-items: center;
-            gap: 1rem;
-            margin-bottom: 1rem;
-            transform: translateZ(25px);
-        }
 
-        .award-logo-wrap {
-            width: 3.2rem;
-            height: 3.2rem;
-            border-radius: 14px;
-            background: rgba(108, 99, 255, 0.08);
-            border: 1px solid rgba(108, 99, 255, 0.15);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            overflow: hidden;
-            flex-shrink: 0;
-            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.06);
-            transition: transform 0.35s ease;
-        }
 
-        .award-logo-wrap img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
 
-        .award-card:hover .award-logo-wrap {
-            transform: scale(1.1) rotate(-5deg);
-        }
 
-        .award-icon-box {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            width: 2.8rem;
-            height: 2.8rem;
-            border-radius: 50%;
-            background: rgba(67, 206, 162, 0.12);
-            font-size: 1.25rem;
-            flex-shrink: 0;
-            color: var(--accent);
-            transition: transform 0.35s ease;
-        }
 
-        .award-card:hover .award-icon-box {
-            transform: scale(1.15) rotate(15deg);
-        }
 
-        .award-content {
-            flex-grow: 1;
-            padding-right: 5.5rem;
-            transform: translateZ(20px);
-        }
 
-        .award-title {
-            font-size: 1.1rem;
-            font-weight: 700;
-            margin-bottom: 0.3rem;
-            color: var(--foreground);
-        }
 
-        .award-org {
-            font-size: 0.85rem;
-            color: var(--muted-foreground);
-            margin-bottom: 0.6rem;
-            font-weight: 600;
-            display: flex;
-            align-items: center;
-            gap: 0.4rem;
-        }
 
-        .award-org i {
-            color: var(--primary);
-        }
 
-        .award-description {
-            font-size: 0.88rem;
-            color: var(--muted-foreground);
-            line-height: 1.55;
-        }
-
-        .award-badge {
-            position: absolute;
-            top: 1.5rem;
-            right: 1.5rem;
-            font-size: 0.72rem;
-            font-weight: 800;
-            padding: 0.35rem 0.85rem;
-            border-radius: 50px;
-            background: linear-gradient(135deg, rgba(67, 206, 162, 0.15), rgba(108, 99, 255, 0.15));
-            border: 1px solid rgba(67, 206, 162, 0.3);
-            color: var(--accent);
-            text-transform: uppercase;
-            letter-spacing: 0.6px;
-            transform: translateZ(30px);
-            box-shadow: 0 4px 12px rgba(67, 206, 162, 0.15);
-        }
 
         
 
@@ -2189,66 +1953,12 @@
             border-radius: 20px;
         }
 
-        .volunteer-card-inner {
-            background: var(--card);
-            border-radius: 20px;
-            padding: 1.8rem;
-            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.04);
-            border: 1px solid var(--border);
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            height: 100%;
-            transform-style: preserve-3d;
-            transition: border-color 0.35s ease, box-shadow 0.35s ease;
-        }
 
-        
 
-        .volunteer-card:hover .volunteer-card-inner {
-            border-color: var(--primary);
-            box-shadow: 0 18px 42px rgba(108, 99, 255, 0.18);
-        }
 
-        .volunteer-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-start;
-            margin-bottom: 1rem;
-            gap: 1rem;
-            transform: translateZ(25px);
-        }
 
-        .volunteer-title-area {
-            display: flex;
-            align-items: center;
-            gap: 1rem;
-        }
 
-        .volunteer-logo-wrap {
-            width: 3.2rem;
-            height: 3.2rem;
-            border-radius: 14px;
-            overflow: hidden;
-            background: rgba(108, 99, 255, 0.08);
-            border: 1px solid rgba(108, 99, 255, 0.15);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            flex-shrink: 0;
-            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.06);
-            transition: transform 0.35s ease;
-        }
 
-        .volunteer-logo-wrap img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-
-        .volunteer-card:hover .volunteer-logo-wrap {
-            transform: scale(1.1) rotate(5deg);
-        }
 
         .volunteer-role {
             font-size: 1.15rem;
@@ -2257,64 +1967,12 @@
             margin: 0;
         }
 
-        .volunteer-organization {
-            font-size: 0.9rem;
-            color: var(--primary);
-            margin: 0.25rem 0 0 0;
-            font-weight: 600;
-        }
 
-        .volunteer-date {
-            background: rgba(108, 99, 255, 0.08);
-            color: var(--primary);
-            padding: 0.35rem 0.85rem;
-            border-radius: 50px;
-            font-size: 0.8rem;
-            font-weight: 600;
-            white-space: nowrap;
-            display: inline-flex;
-            align-items: center;
-            gap: 0.4rem;
-            border: 1px solid rgba(108, 99, 255, 0.15);
-            transform: translateZ(20px);
-        }
 
-        
 
-        .volunteer-description {
-            color: var(--muted-foreground);
-            font-size: 0.9rem;
-            line-height: 1.55;
-            margin-top: 0.8rem;
-            transform: translateZ(15px);
-        }
 
-        .volunteer-organization {
-            font-size: 0.9rem;
-            color: var(--accent);
-            margin: 0.25rem 0 0 0;
-            font-weight: 600;
-        }
 
-        .volunteer-date {
-            background-color: rgba(108, 99, 255, 0.08);
-            color: var(--primary);
-            padding: 0.3rem 0.75rem;
-            border-radius: 50px;
-            font-size: 0.8rem;
-            font-weight: 600;
-            white-space: nowrap;
-            display: inline-flex;
-            align-items: center;
-            gap: 0.35rem;
-        }
 
-        .volunteer-description {
-            color: var(--muted-foreground);
-            font-size: 0.88rem;
-            line-height: 1.5;
-            margin: 0.5rem 0 0 0;
-        }
 
         /* Contact Section */
         .contact-grid {

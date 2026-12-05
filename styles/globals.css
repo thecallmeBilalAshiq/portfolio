@@ -1591,7 +1591,7 @@
             height: 100%;
             display: flex;
             flex-direction: column;
-            box-shadow: 0 14px 35px rgba(0, 0, 0, 0.05), 0 2px 8px rgba(108, 99, 255, 0.04);
+            box-shadow: 0 14px 35px rgba(0, 0, 0, 0.05), 0 2px 8px rgba(167, 139, 250, 0.04);
             backdrop-filter: blur(12px);
             overflow: hidden;
             transform-style: preserve-3d;
@@ -1606,7 +1606,7 @@
             position: absolute;
             inset: -2px;
             border-radius: 26px;
-            background: linear-gradient(135deg, rgba(108, 99, 255, 0.35), rgba(67, 206, 162, 0.35));
+            background: linear-gradient(135deg, rgba(167, 139, 250, 0.35), rgba(96, 165, 250, 0.35));
             z-index: -1;
             opacity: 0;
             transition: opacity 0.4s ease;
@@ -1618,7 +1618,7 @@
         }
 
         .skill-3d-card:hover .skill-3d-card-inner {
-            border-color: rgba(108, 99, 255, 0.4);
+            border-color: rgba(167, 139, 250, 0.4);
         }
 
         
@@ -1649,8 +1649,11 @@
         .backend-accent { background: linear-gradient(135deg, #008080, #339933); }
         .frontend-accent { background: linear-gradient(135deg, #61DAFB, #0070F3); }
         .db-accent { background: linear-gradient(135deg, #47A248, #4169E1); }
-        .ai-accent { background: linear-gradient(135deg, #6C63FF, #EE4C2C); }
+        .ai-accent { background: linear-gradient(135deg, #a78bfa, #EE4C2C); }
         .tools-accent { background: linear-gradient(135deg, #F05032, #2496ED); }
+        .devops-accent { background: linear-gradient(135deg, #2496ED, #2088FF); }
+        .growth-accent { background: linear-gradient(135deg, #F9AB00, #FF7A59); }
+        .workflow-accent { background: linear-gradient(135deg, #5E6AD2, #D97757); }
 
         .skill-card-header h4 {
             font-size: 1.35rem;
@@ -1674,8 +1677,8 @@
             gap: 0.55rem;
             padding: 0.55rem 1.05rem;
             border-radius: 14px;
-            background: rgba(108, 99, 255, 0.05);
-            border: 1px solid rgba(108, 99, 255, 0.12);
+            background: rgba(167, 139, 250, 0.05);
+            border: 1px solid rgba(167, 139, 250, 0.12);
             color: var(--foreground);
             font-size: 0.88rem;
             font-weight: 600;
@@ -1693,9 +1696,9 @@
 
         .skill-pill:hover {
             transform: translateZ(35px) translateY(-3px) scale(1.06);
-            background: linear-gradient(135deg, rgba(108, 99, 255, 0.15), rgba(67, 206, 162, 0.15));
+            background: linear-gradient(135deg, rgba(167, 139, 250, 0.15), rgba(96, 165, 250, 0.15));
             border-color: var(--primary);
-            box-shadow: 0 10px 24px rgba(108, 99, 255, 0.25);
+            box-shadow: 0 10px 24px rgba(167, 139, 250, 0.25);
             color: var(--primary);
         }
 
@@ -1707,11 +1710,10 @@
 
         /* Special AI Card Highlight Effect */
         .featured-ai-card .skill-3d-card-inner {
-            background: linear-gradient(145deg, rgba(108, 99, 255, 0.06), rgba(67, 206, 162, 0.06));
-            border-color: rgba(108, 99, 255, 0.25);
+            background: linear-gradient(145deg, rgba(167, 139, 250, 0.06), rgba(96, 165, 250, 0.06));
+            border-color: rgba(167, 139, 250, 0.25);
         }
 
-        
 
         /* Retro-Futuristic Terminal Widget */
         .terminal-widget {
@@ -4275,6 +4277,144 @@ html.fx3d .swing3d {
 }
 html.fx3d .hero-content,
 html.fx3d .hero-image-container { will-change: translate; }
+
+/* ---- skills: category tour + 3D globe, one compact row ---- */
+.skills-orbit {
+    display: grid;
+    grid-template-columns: minmax(250px, 320px) minmax(0, 1fr);
+    gap: clamp(1.5rem, 4vw, 3.5rem);
+    align-items: center;
+    max-width: 1080px;
+    margin: 0 auto;
+}
+.skill-cats { display: flex; flex-direction: column; gap: 0.5rem; }
+.skill-cat {
+    position: relative;
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: 36px 1fr auto;
+    align-items: center;
+    gap: 0.85rem;
+    padding: 0.5rem 0.85rem;
+    border-radius: 12px;
+    text-align: left;
+    cursor: pointer;
+    color: #cfe0ff;
+    font: 600 0.98rem/1.2 var(--font-head);
+    background: rgba(10, 18, 40, 0.55);
+    border: 1px solid rgba(125, 211, 252, 0.12);
+    transition: border-color 0.25s ease, background 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+}
+.skill-cat:hover, .skill-cat.on {
+    color: #fff;
+    transform: translateX(6px);
+    background: rgba(34, 211, 238, 0.08);
+    border-color: rgba(103, 232, 249, 0.55);
+}
+.skill-cat.on { box-shadow: 0 0 26px -10px rgba(34, 211, 238, 0.8); }
+.skill-cat:focus-visible { outline: 2px solid #67e8f9; outline-offset: 2px; }
+.skill-cat-icon { width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center; color: #fff; font-size: 1rem; }
+.skill-cat-count {
+    padding: 0.2rem 0.5rem;
+    border-radius: 6px;
+    font: 500 0.72rem/1 var(--font-mono);
+    color: #67e8f9;
+    background: rgba(34, 211, 238, 0.1);
+}
+/* auto-tour timer: a thin line fills while the category is on show */
+.skill-cat.auto::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    height: 2px;
+    width: 100%;
+    transform-origin: left;
+    background: linear-gradient(90deg, #22d3ee, #a78bfa);
+    animation: catTimer 3.2s linear forwards;
+}
+@keyframes catTimer { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.skills-globe {
+    position: relative;
+    width: min(540px, 100%);
+    aspect-ratio: 1;
+    margin: 0 auto;
+    perspective: 1100px;
+    transform-style: preserve-3d;
+    touch-action: pan-y;
+    cursor: grab;
+    user-select: none;
+}
+.skills-globe:active { cursor: grabbing; }
+@media (max-width: 900px) {
+    .skills-orbit { grid-template-columns: 1fr; gap: 1rem; }
+    .skills-globe { margin: -2.5rem auto -2rem; } /* the square frame has empty corners on narrow screens */
+    .skill-cats { flex-direction: row; flex-wrap: wrap; justify-content: center; gap: 0.5rem; }
+    .skill-cat { grid-template-columns: auto auto; gap: 0.5rem; padding: 0.45rem 0.7rem; font-size: 0.85rem; }
+    .skill-cat:hover, .skill-cat.on { transform: none; }
+    .skill-cat-icon { width: 26px; height: 26px; border-radius: 7px; font-size: 0.75rem; }
+    .skill-cat-count { display: none; }
+}
+.globe-core {
+    position: absolute;
+    inset: 24%;
+    border-radius: 50%;
+    background: radial-gradient(circle at 38% 32%, rgba(103, 232, 249, 0.3), rgba(37, 99, 235, 0.12) 45%, transparent 70%);
+    box-shadow: 0 0 120px rgba(34, 211, 238, 0.18);
+}
+.globe-core i {
+    position: absolute;
+    inset: -28%;
+    border-radius: 50%;
+    border: 1px dashed rgba(103, 232, 249, 0.18);
+    --tilt: 20deg;
+    animation: orbitSpin 30s linear infinite;
+}
+.globe-core i:nth-child(2) { --tilt: -50deg; animation-duration: 38s; animation-direction: reverse; border-color: rgba(167, 139, 250, 0.18); }
+.globe-core i:nth-child(3) { display: none; }
+@keyframes orbitSpin {
+    from { transform: rotateZ(var(--tilt)) rotateX(74deg) rotateZ(0deg); }
+    to { transform: rotateZ(var(--tilt)) rotateX(74deg) rotateZ(360deg); }
+}
+.globe-tag {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    translate: -50% -50%;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.42rem 0.8rem;
+    border-radius: 8px;
+    white-space: nowrap;
+    font-family: var(--font-mono);
+    font-size: clamp(0.66rem, 2.4vw, 0.8rem);
+    font-weight: 500;
+    color: #e0f2fe;
+    background: rgba(5, 12, 30, 0.82);
+    border: 1px solid rgba(103, 232, 249, 0.22);
+    box-shadow: 0 10px 22px -12px rgba(0, 0, 0, 0.9);
+    will-change: transform, opacity;
+    opacity: 0;
+}
+.globe-tag i { color: color-mix(in srgb, var(--c, #22d3ee) 55%, white); }
+.globe-tag { transition: border-color 0.3s ease, box-shadow 0.3s ease, color 0.3s ease; }
+.globe-tag.on { color: #fff; border-color: rgba(103, 232, 249, 0.75); box-shadow: 0 0 18px -4px rgba(34, 211, 238, 0.75); }
+
+@media (max-width: 768px) {
+    .crew-1, .crew-2 { display: none; } /* phones are all content: keep only the satellite up top */
+    .chat-tooltip-popup { display: none; }
+}
+@media (max-width: 992px) {
+    .hero-astronaut { width: 86px; left: auto; right: -4%; bottom: auto; top: -6%; }
+    .crew-1 { width: 52px; }
+    .crew-3 { width: 70px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .skill-cat.auto::after { animation: none; }
+    .globe-core i { animation: none; transform: rotateZ(var(--tilt)) rotateX(74deg); }
+    .hud-scan, .crew, .crew > *, .hero-astronaut, .astronaut *, .hero .hero-title .text-gradient { animation: none !important; }
+}
 
 /* ---- Education: a launch trajectory ---- */
 .edu-journey { position: relative; max-width: 1180px; margin: 0 auto; }

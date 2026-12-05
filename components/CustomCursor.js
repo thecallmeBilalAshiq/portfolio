@@ -11,16 +11,21 @@ export default function CustomCursor() {
     const follower = followerRef.current;
     if (!cursor || !follower) return;
 
-    const handleMouseMove = (e) => {
-      cursor.style.left = `${e.clientX}px`;
-      cursor.style.top = `${e.clientY}px`;
+    // `translate` composes with the CSS `transform` (centering + click scale) and skips layout
+    const pos = { x: -100, y: -100 }, lag = { x: -100, y: -100 };
+    let raf = 0;
+    const tick = () => {
+      lag.x += (pos.x - lag.x) * 0.2;
+      lag.y += (pos.y - lag.y) * 0.2;
+      follower.style.translate = `${lag.x}px ${lag.y}px`;
+      raf = Math.abs(pos.x - lag.x) + Math.abs(pos.y - lag.y) > 0.3 ? requestAnimationFrame(tick) : 0;
+    };
 
-      setTimeout(() => {
-        if (follower) {
-          follower.style.left = `${e.clientX}px`;
-          follower.style.top = `${e.clientY}px`;
-        }
-      }, 100);
+    const handleMouseMove = (e) => {
+      pos.x = e.clientX;
+      pos.y = e.clientY;
+      cursor.style.translate = `${pos.x}px ${pos.y}px`;
+      if (!raf) raf = requestAnimationFrame(tick);
     };
 
     const handleMouseDown = () => {
@@ -33,11 +38,12 @@ export default function CustomCursor() {
       follower.style.transform = 'translate(-50%, -50%) scale(1)';
     };
 
-    document.addEventListener('mousemove', handleMouseMove);
+    document.addEventListener('mousemove', handleMouseMove, { passive: true });
     document.addEventListener('mousedown', handleMouseDown);
     document.addEventListener('mouseup', handleMouseUp);
 
     return () => {
+      cancelAnimationFrame(raf);
       document.removeEventListener('mousemove', handleMouseMove);
       document.removeEventListener('mousedown', handleMouseDown);
       document.removeEventListener('mouseup', handleMouseUp);
@@ -46,8 +52,8 @@ export default function CustomCursor() {
 
   return (
     <>
-      <div ref={cursorRef} className="cursor"></div>
-      <div ref={followerRef} className="cursor-follower"></div>
+      <div ref={cursorRef} className="cursor" style={{ left: 0, top: 0 }}></div>
+      <div ref={followerRef} className="cursor-follower" style={{ left: 0, top: 0 }}></div>
     </>
   );
 }

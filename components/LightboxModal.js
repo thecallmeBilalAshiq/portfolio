@@ -38,11 +38,11 @@ export default function LightboxModal({ item, onClose, onPrev, onNext }) {
           position: 'relative',
           maxWidth: '900px',
           width: '100%',
-          backgroundColor: '#ffffff',
+          backgroundColor: 'var(--card-solid)',
           borderRadius: '16px',
           overflow: 'hidden',
           boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.25)',
-          border: '1px solid #e2e8f0'
+          border: '1px solid var(--border)'
         }}
         onClick={(e) => e.stopPropagation()}
       >
@@ -70,7 +70,7 @@ export default function LightboxModal({ item, onClose, onPrev, onNext }) {
           <i className="fas fa-times"></i>
         </button>
 
-        <div style={{ position: 'relative', backgroundColor: '#f8fafc', textAlign: 'center' }}>
+        <div style={{ position: 'relative', backgroundColor: 'var(--surface-2)', textAlign: 'center' }}>
           <img
             src={item.image || item.certImage}
             alt={item.title}
@@ -95,9 +95,9 @@ export default function LightboxModal({ item, onClose, onPrev, onNext }) {
                 width: '45px',
                 height: '45px',
                 borderRadius: '50%',
-                backgroundColor: '#ffffff',
-                color: '#1e293b',
-                border: '1px solid #cbd5e1',
+                backgroundColor: 'var(--card)',
+                color: 'var(--foreground)',
+                border: '1px solid var(--border)',
                 cursor: 'pointer',
                 boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.1)'
               }}
@@ -118,9 +118,9 @@ export default function LightboxModal({ item, onClose, onPrev, onNext }) {
                 width: '45px',
                 height: '45px',
                 borderRadius: '50%',
-                backgroundColor: '#ffffff',
-                color: '#1e293b',
-                border: '1px solid #cbd5e1',
+                backgroundColor: 'var(--card)',
+                color: 'var(--foreground)',
+                border: '1px solid var(--border)',
                 cursor: 'pointer',
                 boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.1)'
               }}
@@ -133,32 +133,32 @@ export default function LightboxModal({ item, onClose, onPrev, onNext }) {
 
         <div style={{ padding: '1.5rem 2rem' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.5rem' }}>
-            <h3 style={{ fontSize: '1.4rem', fontWeight: 700, color: '#0f172a', margin: 0 }}>
+            <h3 style={{ fontSize: '1.4rem', fontWeight: 700, color: 'var(--foreground)', margin: 0 }}>
               {item.title}
             </h3>
             {item.date && (
-              <span style={{ fontSize: '0.85rem', fontWeight: 600, color: '#6366f1', background: '#e0e7ff', padding: '0.25rem 0.75rem', borderRadius: '20px' }}>
+              <span style={{ fontSize: '0.85rem', fontWeight: 600, color: '#a5b4fc', background: 'rgba(139,125,255,0.16)', padding: '0.25rem 0.75rem', borderRadius: '20px' }}>
                 {item.date}
               </span>
             )}
           </div>
 
           {item.location && (
-            <p style={{ fontSize: '0.9rem', color: '#64748b', marginBottom: '0.75rem' }}>
-              <i className="fas fa-location-dot" style={{ marginRight: '0.35rem', color: '#6366f1' }}></i>
+            <p style={{ fontSize: '0.9rem', color: 'var(--muted-foreground)', marginBottom: '0.75rem' }}>
+              <i className="fas fa-location-dot" style={{ marginRight: '0.35rem', color: '#a5b4fc' }}></i>
               {item.location}
             </p>
           )}
 
           {item.issuer && (
-            <p style={{ fontSize: '0.9rem', color: '#64748b', marginBottom: '0.75rem' }}>
-              <i className="fas fa-award" style={{ marginRight: '0.35rem', color: '#6366f1' }}></i>
+            <p style={{ fontSize: '0.9rem', color: 'var(--muted-foreground)', marginBottom: '0.75rem' }}>
+              <i className="fas fa-award" style={{ marginRight: '0.35rem', color: '#a5b4fc' }}></i>
               Issued by: <strong>{item.issuer}</strong>
             </p>
           )}
 
           {item.description && (
-            <p style={{ fontSize: '0.95rem', color: '#334155', lineHeight: 1.6, margin: 0 }}>
+            <p style={{ fontSize: '0.95rem', color: 'var(--muted-foreground)', lineHeight: 1.6, margin: 0 }}>
               {item.description}
             </p>
           )}

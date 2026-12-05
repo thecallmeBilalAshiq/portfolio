@@ -26,7 +26,7 @@ export default function Home() {
       <AboutSection />
       <ExperienceSection />
       <EducationSection />
-      <ProjectsSection />
+      <ProjectsSection limit={4} />
       <SkillsSection />
       <VolunteerSection />
       <CertificatesSection />

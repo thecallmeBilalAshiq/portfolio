@@ -1,107 +1,99 @@
-import PhotoCarousel from '@/components/PhotoCarousel';
-import TerminalWidget from '@/components/TerminalWidget';
+import { Terminal, Telemetry } from '@/components/AboutConsole';
+import { personalInfo as p } from '@/data/personal';
+import { experienceData } from '@/data/experience';
+import { educationData } from '@/data/education';
+import { projectsData } from '@/data/projects';
+import { skillsData } from '@/data/skills';
+import { awardsData } from '@/data/awards';
+import { certificatesData } from '@/data/certificates';
+import { volunteerData } from '@/data/volunteer';
+
+// Everything below is read from data/*.js, so the console stays true as the data changes.
+const hash = (s) => [...s].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7).toString(16).padStart(7, '0').slice(-7);
+const shortName = (company) => company.split(/ - |, | \(/)[0].trim();
+
+const current = experienceData.find((e) => /present/i.test(e.date)) || experienceData[0];
+const degree = educationData[0];
+const stack = [...new Set(skillsData.slice(0, 6).flatMap((c) => c.skills.slice(0, 2).map((s) => s.name)))].map((s) => s.toLowerCase().replace(/\s+/g, '-'));
+
+const ROWS = [
+  ['Operator', p.name],
+  ['Role', p.title],
+  ['Current', `${current.position} @ ${shortName(current.company)}`],
+  ['Education', `${degree.degree} · ${degree.chip || shortName(degree.institutionName)} · ${degree.period.replace(' - ', '–')}`],
+  ['Base', `${p.location} · 31.52°N 74.35°E`],
+];
+
+const STEPS = [
+  { cmd: 'whoami', out: [`${p.name} · ${p.title} · ${p.location}`] },
+  { cmd: 'cat about.txt', out: [p.bio[0]] },
+  { cmd: 'cat mission.txt', out: [p.careerGoals.objective] },
+  { cmd: 'git log --oneline --author=bilal | head -4', kind: 'log', out: experienceData.slice(0, 4).map((e) => `${hash(e.company + e.position)}  ${e.position} @ ${shortName(e.company)} (${e.date})`) },
+  { cmd: 'ls ~/stack', out: [stack.join('   ')] },
+  { cmd: './contact --secure', contact: true, out: [`✓ secure channel open · ${p.email}`] },
+];
+
+const STATS = [
+  { code: 'PRJ', icon: 'fas fa-rocket', value: projectsData.length, label: 'Projects shipped', color: '#22d3ee' },
+  { code: 'EXP', icon: 'fas fa-briefcase', value: experienceData.length, label: 'Roles & internships', color: '#a78bfa' },
+  { code: 'AWD', icon: 'fas fa-trophy', value: awardsData.length, label: 'Awards & honors', color: '#2dd4bf' },
+  { code: 'CRT', icon: 'fas fa-certificate', value: certificatesData.length, label: 'Certifications', color: '#60a5fa' },
+  { code: 'TEC', icon: 'fas fa-microchip', value: skillsData.reduce((n, c) => n + c.skills.length, 0), label: 'Technologies', color: '#22d3ee' },
+  { code: 'VOL', icon: 'fas fa-hand-holding-heart', value: volunteerData.length, label: 'Volunteer roles', color: '#a78bfa' },
+];
 
 export default function AboutSection() {
   return (
     <section id="about" className="section">
-      <div className="about-bg-orb about-bg-orb-1"></div>
-      <div className="about-bg-orb about-bg-orb-2"></div>
-      <div className="about-bg-orb about-bg-orb-3"></div>
-
       <div className="container">
-        <div className="section-title-container" style={{ textAlign: 'center', marginBottom: '2.5rem' }}>
+        <div className="section-title-container">
           <h2 className="shiny-3d-title">About Me</h2>
-          <p className="section-description">
-            Here's a brief introduction about myself, my core profile, and specialized skill domains.
-          </p>
+          <p className="section-description">The engineer behind the code, live from the console.</p>
         </div>
 
-        <div className="about-grid">
-          <div className="about-image-container" data-aos="fade-right" data-aos-duration="1000">
-            <div className="about-image-wrapper">
-              <img
-                src="https://avatars.githubusercontent.com/u/138978969"
-                alt="Muhammad Bilal Ashiq"
-                className="about-image"
-              />
+        <div className="about-console">
+          {/* identity scan + readout */}
+          <div className="idc">
+            <div className="idc-top">
+              <span>ID · MBA-{hash(p.name).slice(0, 4).toUpperCase()}</span>
+              <span className="idc-live">Online</span>
+            </div>
+            <div className="idc-scan">
+              <i className="idc-grid" aria-hidden="true"></i>
+              <img src={p.avatarUrl} alt={p.name} />
+              <i className="idc-laser" aria-hidden="true"></i>
+              <span className="idc-tag is-tl" aria-hidden="true">SCAN · BIOMETRIC</span>
+              <span className="idc-tag is-tr" aria-hidden="true">LHR · 31.52N</span>
+              <span className="idc-verified">
+                <i className="fas fa-fingerprint" aria-hidden="true"></i> Identity verified
+              </span>
+            </div>
+            <dl className="idc-data">
+              {ROWS.map(([k, v]) => (
+                <div key={k}>
+                  <dt>{k}</dt>
+                  <dd>{v}</dd>
+                </div>
+              ))}
+              <div>
+                <dt>Status</dt>
+                <dd className="idc-open">{p.statusPill}</dd>
+              </div>
+            </dl>
+            <div className="idc-links" aria-label="Channels">
+              <span>Channels</span>
+              {p.socialLinks.map((l) => (
+                <a key={l.name} href={l.url} aria-label={l.name} title={l.name} {...(l.url.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
+                  <i className={l.icon} aria-hidden="true"></i>
+                </a>
+              ))}
             </div>
           </div>
 
-          <div className="about-content" data-aos="fade-left" data-aos-duration="1000">
-            <div className="about-text-block">
-              <div className="about-corner-tl"></div>
-              <div className="about-corner-tr"></div>
-              <div className="about-corner-bl"></div>
-              <div className="about-corner-br"></div>
-              <div className="about-scanline"></div>
-              <span className="about-code-bracket">// core.profile</span>
-              <span className="about-status-dot">System Online</span>
-              <p className="about-text">
-                I am a passionate <span className="about-highlight">software engineer</span> and{' '}
-                <span className="about-highlight">researcher</span> with a deep focus on{' '}
-                <span className="about-accent">Artificial Intelligence</span> and{' '}
-                <span className="about-accent">Machine Learning</span>. Currently, I specialize in building
-                intelligent, data-driven systems, training{' '}
-                <span className="about-secondary">deep learning neural architectures</span>, and developing
-                robust, full-scale software applications that solve complex, real-world problems.
-              </p>
-              <p className="about-text">
-                With experience spanning from <span className="about-accent">AI/ML development</span>{' '}
-                (including <span className="about-highlight">RAG diagnostics</span> and{' '}
-                <span className="about-highlight">transformer chatbots</span>) to core{' '}
-                <span className="about-secondary">software engineering</span>, I combine solid system design
-                practices with cutting-edge academic AI research. I am dedicated to writing{' '}
-                <span className="about-accent">clean, high-performance</span>, and maintainable code that
-                bridges the gap between state-of-the-art AI models and user-centric applications.
-              </p>
-            </div>
-          </div>
+          <Terminal steps={STEPS} />
         </div>
 
-        {/* Photo Carousel */}
-        <div data-aos="fade-up" data-aos-duration="1000">
-          <PhotoCarousel />
-        </div>
-
-        {/* Interactive AI Core Terminal */}
-        <div data-aos="zoom-in" data-aos-duration="1000">
-          <TerminalWidget />
-        </div>
-
-        {/* About Cards Grid */}
-        <div className="about-cards">
-          <div className="about-card" data-aos="zoom-in" data-aos-duration="800" data-aos-delay="100">
-            <div className="about-card-icon">
-              <i className="fas fa-brain"></i>
-            </div>
-            <h4 className="about-card-title">Artificial Intelligence</h4>
-            <p className="about-card-text">Designing deep learning models, transformers, and NLP pipelines</p>
-          </div>
-
-          <div className="about-card" data-aos="zoom-in" data-aos-duration="800" data-aos-delay="200">
-            <div className="about-card-icon">
-              <i className="fas fa-chart-line"></i>
-            </div>
-            <h4 className="about-card-title">Machine Learning</h4>
-            <p className="about-card-text">Building data pipelines, model training, and analytical reasoning</p>
-          </div>
-
-          <div className="about-card" data-aos="zoom-in" data-aos-duration="800" data-aos-delay="300">
-            <div className="about-card-icon">
-              <i className="fas fa-code"></i>
-            </div>
-            <h4 className="about-card-title">Software Development</h4>
-            <p className="about-card-text">End-to-end full-stack architectures and clean software systems</p>
-          </div>
-
-          <div className="about-card" data-aos="zoom-in" data-aos-duration="800" data-aos-delay="400">
-            <div className="about-card-icon">
-              <i className="fas fa-lightbulb"></i>
-            </div>
-            <h4 className="about-card-title">Problem Solving</h4>
-            <p className="about-card-text">Formulating elegant solutions to high-complexity technical problems</p>
-          </div>
-        </div>
+        <Telemetry stats={STATS} />
       </div>
     </section>
   );

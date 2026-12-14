@@ -333,6 +333,18 @@ export default function Cat3D({ fur = 'orange', sleep = false, className = '' })
   return (
     <span ref={ref} className={`cat3d ${className}`} aria-hidden="true">
       <canvas />
+      {/* paw prints it left walking here (the paw from the GitHub README divider) */}
+      <span className="cat3d-trail">
+        {[0, 1, 2, 3, 4, 5].map((i) => (
+          <svg key={i} viewBox="-11 -14 22 26" style={{ '--i': i }}>
+            <ellipse cx="0" cy="4" rx="7" ry="6" />
+            <circle cx="-7" cy="-5" r="3" />
+            <circle cx="-2.5" cy="-9.5" r="3" />
+            <circle cx="2.5" cy="-9.5" r="3" />
+            <circle cx="7" cy="-5" r="3" />
+          </svg>
+        ))}
+      </span>
       {sleep && (
         <span className="cat3d-zz">
           <i>z</i>

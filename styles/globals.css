@@ -4330,6 +4330,13 @@ html.fx3d .edu-card.reveal-3d:not(.in-view) .edu-bar i { transform: scaleX(0); t
 .perch-cat3d.is-sleep { width: 190px; height: 119px; top: -100px; right: 22px; }
 .cat3d-zz i { position: absolute; left: 60%; top: 14%; font: 700 15px/1 var(--font-mono); font-style: normal; color: #b8e9ff; opacity: 0; animation: catZ 3.6s ease-in infinite; }
 .cat3d-zz i + i { left: 66%; font-size: 11px; animation-delay: 1.8s; }
+/* paw trail leading to the cat: prints appear one by one, stay, then fade (timing from the README divider) */
+.cat3d-trail { position: absolute; right: 72%; bottom: 3px; display: flex; align-items: flex-end; gap: 10px; }
+.cat3d-trail svg { width: 13px; height: 15px; rotate: 90deg; fill: var(--c, #22d3ee); opacity: 0; animation: pawStep 6s calc(var(--i) * 0.3s) infinite; }
+.cat3d-trail svg:nth-child(odd) { translate: 0 -7px; }
+.cat3d-trail svg:nth-child(3n + 2) { --c: #60a5fa; }
+.cat3d-trail svg:nth-child(3n) { --c: #a78bfa; }
+@keyframes pawStep { 0% { opacity: 0; } 8%, 60% { opacity: 0.85; } 75%, 100% { opacity: 0; } }
 @keyframes catZ { 0% { opacity: 0; transform: translate(0, 0) scale(0.7); } 30% { opacity: 0.9; } 100% { opacity: 0; transform: translate(18px, -34px) scale(1.15); } }
 @media (max-width: 600px) {
     .perch-cat3d { width: 100px; height: 100px; top: -95px; }
@@ -4337,4 +4344,5 @@ html.fx3d .edu-card.reveal-3d:not(.in-view) .edu-bar i { transform: scaleX(0); t
 }
 @media (prefers-reduced-motion: reduce) {
     .cat3d-zz i { animation: none; opacity: 0.7; }
+    .cat3d-trail svg { animation: none; opacity: 0.6; }
 }

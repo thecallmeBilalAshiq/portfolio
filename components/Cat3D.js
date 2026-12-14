@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
+import { playMeow } from '@/utils/sound';
 
 // A small 3D cat, ray-marched in one fragment shader (same no-library approach as Universe3D):
 // soft-blended shapes, key light with soft shadows, ambient occlusion, velvety fur rim and glossy eyes.
@@ -323,8 +324,13 @@ const FURS = {
 // rim: the glow colour catching the fur edges (defaults to the site's cyan)
 // look: 'plain' or 'hacker' (hood up, glasses, laptop with a glowing </>, face lit by the screen)
 // 'comms' (headset with a glowing mic, waving hello)
-export default function Cat3D({ fur = 'orange', sleep = false, rim = '#22d3ee', look = 'plain', className = '' }) {
+const PITCH = { orange: 1.05, white: 1.2, grey: 0.95 };
+
+// Click a cat (its body, not the empty canvas around it) and it meows: eyes shut happily (a sleeper wakes),
+// an ear flicks and "meow!" pops up. poke: bump this number to make it react from code (e.g. after a form is sent).
+export default function Cat3D({ fur = 'orange', sleep = false, rim = '#22d3ee', look = 'plain', poke = 0, className = '' }) {
   const ref = useRef(null);
+  const reactRef = useRef(null);
 
   useEffect(() => {
     const canvas = ref.current.querySelector('canvas');
@@ -374,18 +380,19 @@ export default function Cat3D({ fur = 'orange', sleep = false, rim = '#22d3ee', 
     const start = performance.now();
     let raf = 0, last = -1e9, running = false;
     const aim = { x: 0, y: 0 }, cur = { x: 0, y: 0 };
-    let nextBlink = start + 2500, nextTwitch = start + 4000, twitchAt = -1e9;
+    let nextBlink = start + 2500, nextTwitch = start + 4000, twitchAt = -1e9, happyUntil = -1e9;
 
     const draw = (now) => {
       cur.x += (aim.x - cur.x) * 0.12;
       cur.y += (aim.y - cur.y) * 0.12;
       if (now > nextBlink + 160) nextBlink = now + 2200 + Math.random() * 4000;
       const b = (now - nextBlink) / 160; // 0..1 during a blink
-      const open = sleep ? 0 : b > 0 && b < 1 ? Math.abs(1 - 2 * b) : 1;
+      let open = sleep ? 0 : b > 0 && b < 1 ? Math.abs(1 - 2 * b) : 1;
+      if (now < happyUntil) open = sleep ? 1 : 0; // petted: a happy squint, or a sleeper peeks
       if (now > nextTwitch) { twitchAt = now; nextTwitch = now + 3000 + Math.random() * 5000; }
       const tw = (now - twitchAt) / 260;
       gl.uniform1f(u.uTime, still ? 1 : (now - start) / 1000);
-      gl.uniform1f(u.uOpen, still && !sleep ? 1 : open);
+      gl.uniform1f(u.uOpen, still && !sleep && now >= happyUntil ? 1 : open);
       gl.uniform1f(u.uEar, tw > 0 && tw < 1 ? Math.sin(tw * Math.PI) * 0.35 : 0);
       gl.uniform2f(u.uLook, sleep ? 0 : cur.x, sleep ? 0 : cur.y);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
@@ -424,6 +431,34 @@ export default function Cat3D({ fur = 'orange', sleep = false, rim = '#22d3ee', 
     });
     io.observe(canvas);
 
+    // meow: only when the pointer lands on the cat itself (read back the pixel's alpha from a fresh frame)
+    const meowTag = ref.current.querySelector('.cat3d-meow');
+    const react = () => {
+      const now = performance.now();
+      happyUntil = now + 900;
+      twitchAt = now;
+      playMeow(PITCH[fur]);
+      meowTag.classList.remove('is-on');
+      void meowTag.offsetWidth; // restart the pop animation
+      meowTag.classList.add('is-on');
+      if (!running || still) {
+        draw(now);
+        setTimeout(() => draw(performance.now()), 950);
+      }
+    };
+    reactRef.current = react;
+    const onDown = (e) => {
+      const r = canvas.getBoundingClientRect();
+      if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) return;
+      draw(performance.now());
+      const px = new Uint8Array(4);
+      const x = Math.floor(((e.clientX - r.left) / r.width) * canvas.width);
+      const y = Math.floor((1 - (e.clientY - r.top) / r.height) * canvas.height);
+      gl.readPixels(x, y, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px);
+      if (px[3] > 160) react(); // the cat, not its soft shadow or the empty canvas
+    };
+    window.addEventListener('pointerdown', onDown);
+
     const onLost = (e) => { e.preventDefault(); cancelAnimationFrame(raf); ref.current.style.display = 'none'; };
     canvas.addEventListener('webglcontextlost', onLost);
 
@@ -433,13 +468,19 @@ export default function Cat3D({ fur = 'orange', sleep = false, rim = '#22d3ee', 
       ro.disconnect();
       canvas.removeEventListener('webglcontextlost', onLost);
       window.removeEventListener('pointermove', onPointer);
+      window.removeEventListener('pointerdown', onDown);
+      reactRef.current = null;
     };
   }, [fur, sleep, rim, look]);
+
+  useEffect(() => {
+    if (poke) reactRef.current?.();
+  }, [poke]);
 
   return (
     <span ref={ref} className={`cat3d ${className}`} aria-hidden="true">
       <canvas />
-      {/* paw prints it left walking here (the paw from the GitHub README divider) */}
+      <i className="cat3d-meow">meow!</i>
       {sleep && (
         <span className="cat3d-zz">
           <i>z</i>

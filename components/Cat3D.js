@@ -1,7 +1,6 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
-import PawTrail from '@/components/PawTrail';
 
 // A small 3D cat, ray-marched in one fragment shader (same no-library approach as Universe3D):
 // soft-blended shapes, key light with soft shadows, ambient occlusion, velvety fur rim and glossy eyes.
@@ -13,7 +12,7 @@ const VERT = `attribute vec2 aPos; void main(){ gl_Position = vec4(aPos, 0.0, 1.
 const FRAG = `
 precision highp float;
 uniform vec2 uRes, uLook;
-uniform float uTime, uSleep, uOpen, uEar, uHack;
+uniform float uTime, uSleep, uOpen, uEar, uHack, uComms;
 uniform vec3 uFur, uStripe, uEye, uRim;
 
 vec3 gHead; float gYaw, gPitch, gRoll;
@@ -41,20 +40,30 @@ vec3 earSpace(vec3 q){
   e.z *= 1.9;
   return e;
 }
-float earD(vec3 q){ return sdCone(earSpace(q), vec3(0.0), vec3(0.0, 0.38, 0.0), 0.18, 0.025) / 1.9; }
+float earD(vec3 q){ return sdCone(earSpace(q), vec3(0.0), vec3(0.0, mix(0.38, 0.45, uHack), 0.0), 0.18, 0.025) / 1.9; } // a touch longer to clear the hood
 vec3 eyeSpace(vec3 q){ return vec3(abs(q.x), q.yz) - vec3(0.19, 0.04, 0.33); }
 float eyeD(vec3 q){ return sdE(eyeSpace(q), vec3(0.09, max(0.105 * uOpen, 0.014), 0.08)); }
 float noseD(vec3 q){ return sdE(q - vec3(0.0, -0.085, 0.43), vec3(0.052, 0.034, 0.036)); }
 float sdTorus(vec3 p, float R, float r){ return length(vec2(length(p.xz) - R, p.y)) - r; }
 
-// hacker look: noir fedora (ears poke through), round glasses, hoodie collar and drawstrings
-vec3 hatSpace(vec3 q){ vec3 h = q - vec3(0.02, 0.33, -0.03); h.xy = rot(0.16) * h.xy; return h; }
-float hatD(vec3 q){
-  vec3 h = hatSpace(q);
-  float brim = sdE(h, vec3(0.6, 0.035, 0.54));
-  float crown = max(sdE(h - vec3(0.0, 0.15, 0.0), vec3(0.3, 0.24, 0.29)), h.y - 0.29);
-  crown = max(crown, -sdE(h - vec3(0.0, 0.33, 0.0), vec3(0.07, 0.06, 0.3)));   // the pinch on top
-  return smin(brim, crown, 0.04);
+// hacker look: hood up (ears poke through), round coder glasses, drawstrings, and a laptop whose screen lights the face
+float sdBox(vec3 p, vec3 b, float r){ vec3 d = abs(p) - b; return length(max(d, 0.0)) + min(max(d.x, max(d.y, d.z)), 0.0) - r; }
+float faceCut(vec3 q){ return sdE(q - vec3(0.0, -0.05, 0.44), vec3(0.4, 0.37, 0.42)); }
+float hoodUpD(vec3 q){
+  float shell = sdE(q - vec3(0.0, 0.03, -0.06), vec3(0.57, 0.52, 0.53));
+  return max(max(shell, -faceCut(q)), -(earD(q) - 0.025));       // opening for the face, holes for the ears
+}
+// lid hinged at the keyboard's far edge, leaning back towards the viewer; we see its back with the logo
+vec3 lidSpace(vec3 p){ vec3 l = p - vec3(0.0, 0.07, 1.0); l.yz = rot(-0.25) * l.yz; return l - vec3(0.0, 0.29, 0.0); }
+float laptopD(vec3 p){
+  float base = sdBox(p - vec3(0.0, 0.035, 0.78), vec3(0.43, 0.018, 0.24), 0.012);
+  return min(base, sdBox(lidSpace(p), vec3(0.43, 0.28, 0.01), 0.012));
+}
+float seg(vec2 p, vec2 a, vec2 b){ vec2 pa = p - a, ba = b - a; return length(pa - ba * clamp(dot(pa, ba) / dot(ba, ba), 0.0, 1.0)); }
+float codeMark(vec2 u){                                                  // "</>"
+  float d = min(seg(u, vec2(-0.11, 0.07), vec2(-0.19, 0.0)), seg(u, vec2(-0.19, 0.0), vec2(-0.11, -0.07)));
+  d = min(d, seg(u, vec2(0.035, 0.09), vec2(-0.035, -0.09)));
+  return min(d, min(seg(u, vec2(0.11, 0.07), vec2(0.19, 0.0)), seg(u, vec2(0.19, 0.0), vec2(0.11, -0.07))));
 }
 float glassesD(vec3 q){
   vec3 qs = vec3(abs(q.x), q.yz);
@@ -83,6 +92,22 @@ float tailSit(vec3 p){
   return tail(p, vec3(-0.2, 0.12, -0.58), vec3(-0.7, 0.1, -0.28), vec3(-0.8, 0.11, 0.14), vec3(-0.6 + 0.07 * w, 0.2 + 0.14 * w, 0.44));
 }
 
+// comms look: a headset with a glowing mic, and the right front paw raised in a wave
+vec3 wavePaw(){ float w = sin(uTime * 7.0) * (0.55 + 0.45 * sin(uTime * 0.9)); return vec3(0.44 + 0.05 * w, 1.12 + 0.02 * abs(w), 0.36); }
+float armD(vec3 p){
+  vec3 P = wavePaw();
+  return smin(sdCone(p, vec3(0.2, 0.82, 0.2), P - vec3(0.0, 0.08, 0.0), 0.1, 0.085), sdE(p - P, vec3(0.11, 0.12, 0.09)), 0.05);
+}
+float micTipD(vec3 q){ return length(q - vec3(-0.16, -0.24, 0.44)) - 0.04; }
+float headsetD(vec3 q){
+  float cups = sdE(vec3(abs(q.x), q.yz) - vec3(0.53, 0.0, -0.02), vec3(0.085, 0.16, 0.15));
+  vec3 b = q - vec3(0.0, 0.02, -0.12);
+  float band = max(length(vec2(length(b.xy) - 0.55, b.z)) - 0.035, -b.y);            // arc over the head
+  float mic = min(sdCone(q, vec3(-0.56, -0.08, 0.08), vec3(-0.4, -0.22, 0.32), 0.016, 0.016),
+                  sdCone(q, vec3(-0.4, -0.22, 0.32), vec3(-0.18, -0.24, 0.43), 0.016, 0.016));
+  return min(min(cups, band), min(mic, micTipD(q)));
+}
+
 float bodyD(vec3 p){
   float w = sin(uTime * 1.7);
   vec3 s = vec3(abs(p.x), p.yz);
@@ -91,8 +116,10 @@ float bodyD(vec3 p){
     float br = 1.0 + 0.018 * sin(uTime * 2.2);
     d = sdE(p - vec3(0.0, 0.48, -0.08), vec3(0.6, 0.5, 0.56));
     d = smin(d, sdE(p - vec3(0.0, 0.86, 0.05), vec3(0.4, 0.52, 0.36) * br), 0.22);
-    d = smin(d, sdCone(s, vec3(0.17, 0.72, 0.2), vec3(0.19, 0.12, 0.36), 0.105, 0.095), 0.08);  // front legs
-    d = smin(d, sdE(s - vec3(0.19, 0.07, 0.42), vec3(0.125, 0.08, 0.15)), 0.05);              // front paws
+    vec3 sl = uComms > 0.5 ? vec3(-p.x, p.yz) : s;                     // waving: only the left leg stays down
+    d = smin(d, sdCone(sl, vec3(0.17, 0.72, 0.2), vec3(0.19, 0.12, 0.36), 0.105, 0.095), 0.08);  // front legs
+    d = smin(d, sdE(sl - vec3(0.19, 0.07, 0.42), vec3(0.125, 0.08, 0.15)), 0.05);              // front paws
+    if (uComms > 0.5) d = smin(d, armD(p), 0.06);
     d = smin(d, sdE(s - vec3(0.42, 0.09, 0.14), vec3(0.15, 0.09, 0.25)), 0.09);               // hind feet
     d = smin(d, tailSit(p), 0.06);
   } else {
@@ -110,8 +137,10 @@ float map(vec3 p){
   float d = smin(bodyD(p), headD(q), 0.12);
   if (uHack > 0.5) {
     d = smin(d, hoodD(p), 0.05);
-    d = min(d, min(hatD(q), min(glassesD(q), stringsD(p))));
+    d = smin(d, hoodUpD(q), 0.03);
+    d = min(d, min(laptopD(p), min(glassesD(q), stringsD(p))));
   }
+  if (uComms > 0.5) d = min(d, headsetD(q));
   return min(d, min(eyeD(q), noseD(q)));
 }
 
@@ -142,6 +171,8 @@ float calcAO(vec3 p, vec3 n){
 }
 
 vec3 lin(vec3 c){ return pow(c, vec3(2.2)); }
+#define GLOW lin(vec3(0.25, 1.0, 0.7))
+#define HOODIE lin(vec3(0.1, 0.11, 0.15))
 
 vec3 shade(vec3 p, vec3 rd, vec3 L){
   vec3 n = calcNormal(p);
@@ -152,14 +183,24 @@ vec3 shade(vec3 p, vec3 rd, vec3 L){
 
   if (hack && glassesD(q) < 0.006) {
     alb = vec3(0.012); gloss = 0.9;                                   // black frames
-  } else if (hack && hatD(q) < 0.006) {
-    vec3 h = hatSpace(q);
-    float band = step(0.04, h.y) * step(h.y, 0.1);                   // ribbon just above the brim
-    alb = mix(lin(vec3(0.17, 0.18, 0.23)), lin(vec3(0.13, 0.83, 0.93)), band);
-    emit = lin(vec3(0.13, 0.83, 0.93)) * band * 0.35;                // glowing cyan hatband
-    gloss = 0.15;
+  } else if (hack && laptopD(p) < 0.006) {
+    alb = lin(vec3(0.15, 0.16, 0.2)); gloss = 0.5;                    // dark aluminium
+    vec3 l = lidSpace(p);
+    if (l.z > 0.004) {                                                // back of the lid, facing us: glowing </>
+      float m = codeMark(l.xy);
+      emit = GLOW * ((1.0 - smoothstep(0.011, 0.018, m)) * 2.2 + exp(-m * 38.0) * 0.35);
+    }
+  } else if (hack && hoodUpD(q) < 0.006 && headD(q) > 0.004) {
+    alb = HOODIE; gloss = 0.05;
+    emit = lin(vec3(0.13, 0.83, 0.93)) * (1.0 - smoothstep(0.006, 0.02, abs(faceCut(q)))) * 0.9;   // neon trim round the face
   } else if (hack && stringsD(p) < 0.006) {
     alb = lin(vec3(0.85, 0.88, 0.95));
+  } else if (uComms > 0.5 && headsetD(q) < 0.006) {
+    alb = lin(vec3(0.08, 0.09, 0.12)); gloss = 0.6;
+    vec3 qs = vec3(abs(q.x), q.yz);
+    float ring = (1.0 - smoothstep(0.008, 0.018, abs(length(qs.yz - vec2(0.0, -0.02)) - 0.085))) * step(0.57, qs.x);
+    float tip = 1.0 - smoothstep(0.0, 0.01, micTipD(q));
+    emit = lin(vec3(0.13, 0.83, 0.93)) * (ring * 1.4 + tip * (1.6 + 0.8 * sin(uTime * 3.0)));   // LED rings, pulsing mic
   } else if (eyeD(q) < 0.006) {
     vec3 e = eyeSpace(q);
     float r = length(e.xy / vec2(0.09, 0.105));
@@ -182,19 +223,25 @@ vec3 shade(vec3 p, vec3 rd, vec3 L){
     float muzzle = 1.0 - smoothstep(0.9, 1.15, length((qs - vec3(0.11, -0.16, 0.33)) / vec3(0.17, 0.12, 0.13)));
     float chest = (uSleep < 0.5 ? 1.0 : 0.0) * (1.0 - smoothstep(0.8, 1.1, length((p - vec3(0.0, 0.8, 0.4)) / vec3(0.2, 0.34, 0.3))));
     float paws = 1.0 - smoothstep(0.12, 0.17, p.y);
+    float beans = 0.0;
+    if (uComms > 0.5) {                                                // the waving paw: cream, with pink toe beans facing us
+      vec3 P = wavePaw();
+      paws = max(paws, 1.0 - smoothstep(0.1, 0.14, length(p - P)));
+      vec2 u = p.xy - P.xy;
+      beans = step(length((u - vec2(0.0, -0.03)) / vec2(0.048, 0.036)), 1.0);
+      beans = max(beans, step(length(u - vec2(-0.048, 0.035)), 0.023));
+      beans = max(beans, step(length(u - vec2(0.0, 0.055)), 0.023));
+      beans = max(beans, step(length(u - vec2(0.048, 0.035)), 0.023));
+      beans *= step(P.z + 0.04, p.z) * step(length(p - P), 0.14);
+    }
     alb = mix(alb, cream, clamp(max(muzzle, max(chest, paws)), 0.0, 1.0));
+    alb = mix(alb, pink, beans);
     // inner ear
     vec3 e = earSpace(q);
     float inner = step(earD(q), 0.012) * step(0.04, e.z) * (1.0 - smoothstep(0.07, 0.1, abs(e.x) + e.y * 0.22)) * smoothstep(0.02, 0.08, e.y);
     alb = mix(alb, pink, inner);
-    // hoodie over the body (head, paws and tail stay fur), with a glowing badge on the chest
-    if (hack && (hoodD(p) < 0.008 || (headD(q) > 0.03 && p.y > 0.17 && tailSit(p) > 0.02))) {
-      alb = lin(vec3(0.14, 0.19, 0.3));
-      float badge = (1.0 - smoothstep(0.008, 0.016, abs(length(p.xy - vec2(0.0, 0.74)) - 0.065))) * step(0.3, p.z);
-      badge = max(badge, (1.0 - smoothstep(0.008, 0.016, length(p.xy - vec2(0.0, 0.74)))) * step(0.3, p.z));
-      alb = mix(alb, lin(vec3(0.13, 0.83, 0.93)), badge);
-      emit += lin(vec3(0.13, 0.83, 0.93)) * badge * 0.8;
-    }
+    // hoodie over the body (head, paws and tail stay fur)
+    if (hack && (hoodD(p) < 0.008 || (headD(q) > 0.03 && p.y > 0.17 && tailSit(p) > 0.02))) alb = HOODIE;
   }
 
   float dif = clamp((dot(n, L) + 0.3) / 1.3, 0.0, 1.0);                 // wrapped: soft like fur
@@ -204,10 +251,16 @@ vec3 shade(vec3 p, vec3 rd, vec3 L){
   float fre = pow(clamp(1.0 + dot(n, rd), 0.0, 1.0), 2.5);
   vec3 col = alb * (lin(vec3(1.0, 0.95, 0.88)) * 2.6 * dif * mix(0.35, 1.0, sh)
                   + lin(vec3(0.55, 0.62, 0.85)) * 0.7 * sky * ao);
-  col += lin(uRim) * fre * ao * 0.55;                                    // coloured rim from the site's glow
+  col += lin(uRim) * fre * ao * (hack ? 0.3 : 0.55);                    // coloured rim from the site's glow (softer on the black hoodie)
   col += alb * fre * 0.25;                                              // velvety sheen
   vec3 hv = normalize(L - rd);
   col += gloss * (pow(max(dot(n, hv), 0.0), 120.0) * 4.0 + pow(max(dot(n, normalize(vec3(0.6, 0.3, 1.0) - rd)), 0.0), 200.0) * 2.0) * sh;
+  if (hack) {                                                         // the screen lights the face from below
+    vec3 toS = vec3(0.0, 0.42, 0.95) - p;
+    float dist = length(toS);
+    float lit = max(dot(n, toS / dist), 0.0) * step(p.z, 0.93) / (1.0 + dist * dist * 1.5);
+    col += alb * GLOW * lit * 2.6;
+  }
   return col + emit;
 }
 
@@ -219,7 +272,7 @@ void main(){
     gHead = vec3(0.0, 1.4 + 0.01 * sin(t * 2.2), 0.1);
     gYaw = -uLook.x * 0.6; gPitch = uLook.y * 0.3; gRoll = uLook.x * 0.12 + 0.04 * sin(t * 0.7);
     ro = vec3(0.0, 1.6, 4.6); ta = vec3(0.0, 1.0, 0.0); f = 1.95; C = vec3(-0.05, 1.0, 0.0); R = 1.32;
-    if (uHack > 0.5) { ta.y = 1.1; f = 1.8; C.y = 1.12; R = 1.48; }   // room for the hat
+    if (uHack > 0.5) { ta.y = 1.02; f = 1.72; C = vec3(0.0, 1.0, 0.2); R = 1.62; }   // room for the laptop
   } else {
     gHead = vec3(-0.08, 0.66 + 0.012 * sin(t * 1.3), 0.34);
     gYaw = 0.25; gPitch = 0.22; gRoll = 0.32;
@@ -267,9 +320,10 @@ const FURS = {
   grey: { fur: [0.58, 0.6, 0.68], stripe: [0.36, 0.38, 0.46], eye: [1.0, 0.78, 0.25] },
 };
 
-// rim: the glow colour catching the fur edges (defaults to the site's cyan); trail: paw prints leading to the cat
-// look: 'plain' or 'hacker' (fedora, glasses, hoodie, green-glow eyes)
-export default function Cat3D({ fur = 'orange', sleep = false, rim = '#22d3ee', look = 'plain', trail = false, className = '' }) {
+// rim: the glow colour catching the fur edges (defaults to the site's cyan)
+// look: 'plain' or 'hacker' (hood up, glasses, laptop with a glowing </>, face lit by the screen)
+// 'comms' (headset with a glowing mic, waving hello)
+export default function Cat3D({ fur = 'orange', sleep = false, rim = '#22d3ee', look = 'plain', className = '' }) {
   const ref = useRef(null);
 
   useEffect(() => {
@@ -305,7 +359,7 @@ export default function Cat3D({ fur = 'orange', sleep = false, rim = '#22d3ee', 
     gl.enableVertexAttribArray(loc);
     gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
     const u = Object.fromEntries(
-      ['uRes', 'uLook', 'uTime', 'uSleep', 'uHack', 'uOpen', 'uEar', 'uFur', 'uStripe', 'uEye', 'uRim'].map((k) => [k, gl.getUniformLocation(prog, k)])
+      ['uRes', 'uLook', 'uTime', 'uSleep', 'uHack', 'uComms', 'uOpen', 'uEar', 'uFur', 'uStripe', 'uEye', 'uRim'].map((k) => [k, gl.getUniformLocation(prog, k)])
     );
     const coat = FURS[fur];
     gl.uniform3fv(u.uFur, coat.fur);
@@ -314,6 +368,7 @@ export default function Cat3D({ fur = 'orange', sleep = false, rim = '#22d3ee', 
     gl.uniform3fv(u.uRim, [1, 3, 5].map((i) => parseInt(rim.slice(i, i + 2), 16) / 255));
     gl.uniform1f(u.uSleep, sleep ? 1 : 0);
     gl.uniform1f(u.uHack, look === 'hacker' ? 1 : 0);
+    gl.uniform1f(u.uComms, look === 'comms' ? 1 : 0);
 
     const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const start = performance.now();
@@ -385,7 +440,6 @@ export default function Cat3D({ fur = 'orange', sleep = false, rim = '#22d3ee', 
     <span ref={ref} className={`cat3d ${className}`} aria-hidden="true">
       <canvas />
       {/* paw prints it left walking here (the paw from the GitHub README divider) */}
-      {trail && <PawTrail className="cat3d-trail" />}
       {sleep && (
         <span className="cat3d-zz">
           <i>z</i>

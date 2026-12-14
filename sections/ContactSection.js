@@ -184,7 +184,11 @@ export default function ContactSection() {
                 )}
               </div>
             </form>
-            <Cat3D fur="grey" trail className="perch-cat3d" />
+            {/* comms officer: headset on, waving hello */}
+            <Cat3D fur="grey" look="comms" className="perch-cat3d comms-cat" />
+            <span className="comms-bubble" aria-hidden="true">
+              say hi <b>👋</b>
+            </span>
           </div>
         </div>
       </div>

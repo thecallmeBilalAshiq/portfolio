@@ -4437,3 +4437,79 @@ html.fx3d .edu-card.reveal-3d:not(.in-view) .edu-bar i { transform: scaleX(0); t
     .paw-trail svg { animation: none; opacity: 0.7; }
     .neo-status::before { animation: none; }
 }
+
+/* ===== Project cards, README style (glossy icon tile, candy pills, gradient edge, offset slab) in the site's look ===== */
+.deck-card {
+    border: 0;
+    background:
+        radial-gradient(55% 70% at 0% 0%, color-mix(in srgb, var(--accent) 20%, transparent), transparent 62%),
+        radial-gradient(70% 90% at 0% 100%, color-mix(in srgb, var(--accent) 10%, transparent), transparent 60%),
+        linear-gradient(160deg, #111a30 0%, #0b1224 55%, #080d1a 100%);
+    box-shadow: 10px 10px 0 color-mix(in srgb, var(--accent) 22%, #060b1a), 0 -28px 60px -34px rgba(0, 0, 0, 0.9), 0 40px 80px -40px rgba(0, 0, 0, 0.9);
+}
+/* gradient edge: project colour fading into the site's violet */
+.deck-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    padding: 1.5px;
+    border-radius: inherit;
+    background: linear-gradient(135deg, var(--accent), rgba(167, 139, 250, 0.4) 45%, rgba(255, 255, 255, 0.06));
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+}
+.deck-mark { position: absolute; right: 1rem; bottom: -0.6rem; z-index: -1; font: 900 8.5rem/1 var(--font-mono); letter-spacing: -0.06em; color: var(--accent); opacity: 0.06; pointer-events: none; user-select: none; }
+.deck-top { margin-bottom: 1.1rem; }
+.deck-head { display: flex; align-items: center; gap: 1rem; margin-bottom: 0.9rem; }
+.deck-head-text { min-width: 0; }
+.deck-tile {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 3.5rem;
+    height: 3.5rem;
+    margin-bottom: 5px;
+    border-radius: 1rem;
+    font-size: 1.35rem;
+    color: #fff;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+    background: linear-gradient(color-mix(in srgb, var(--accent) 55%, #fff), var(--accent));
+    box-shadow: inset 0 3px 0 -1px rgba(255, 255, 255, 0.5), 0 5px 0 color-mix(in srgb, var(--accent) 50%, #000), 0 16px 30px -12px color-mix(in srgb, var(--accent) 80%, transparent);
+}
+.deck-title { margin: 0 0 0.2rem; font-size: clamp(1.5rem, 2.2vw, 2.1rem); }
+.deck-sub { margin: 0; font: 500 0.82rem/1.45 var(--font-mono); color: color-mix(in srgb, var(--accent) 40%, #cbd5e1); }
+.deck-desc { -webkit-line-clamp: 2; margin-bottom: 1.1rem; }
+/* tech stack as glossy candy pills tinted with the project's colour */
+.deck-stack { gap: 0.5rem; font: 700 0.74rem/1 var(--font-mono); color: #0b1220; }
+.deck-stack li {
+    margin-bottom: 3px;
+    padding: 0.45rem 0.78rem;
+    border-radius: 999px;
+    background: linear-gradient(color-mix(in srgb, var(--accent) 28%, #fff), color-mix(in srgb, var(--accent) 62%, #fff));
+    box-shadow: inset 0 2px 0 -1px rgba(255, 255, 255, 0.7), 0 3px 0 color-mix(in srgb, var(--accent) 55%, #000);
+}
+.deck-stack li i { color: #0b1220 !important; opacity: 0.75; }
+/* badge: golden glossy pill */
+.deck-badge {
+    border: 0;
+    margin-bottom: 3px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: #1c1405;
+    background: linear-gradient(#ffeab0, #fbbf24);
+    box-shadow: inset 0 2px 0 -1px rgba(255, 255, 255, 0.7), 0 3px 0 #a16207;
+}
+.deck-badge .deck-live { color: #065f46; }
+/* the coder cat sitting on the first card */
+.deck-cat3d { width: 118px; height: 118px; top: -112px; right: 34px; z-index: 5; }
+@media (max-width: 899px), (max-height: 639px) {
+    .deck-slot:first-child { position: relative; } /* sticky (desktop) already positions it */
+}
+@media (max-width: 600px) {
+    .deck-cat3d { width: 92px; height: 92px; top: -87px; right: 16px; }
+    .deck-tile { width: 2.9rem; height: 2.9rem; font-size: 1.1rem; }
+    .deck-mark { font-size: 6rem; }
+}

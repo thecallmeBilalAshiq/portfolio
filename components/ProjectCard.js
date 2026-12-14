@@ -4,6 +4,7 @@ import { useRef } from 'react';
 import Link from 'next/link';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { skillsData } from '@/data/skills';
+import Cat3D from '@/components/Cat3D';
 
 // stack logos: the Skills section's own icons first, then fitting icons for model/concept names
 const SKILLS = skillsData.flatMap((c) => c.skills);
@@ -63,6 +64,9 @@ export default function ProjectCard({ project, index, total, progress }) {
         <motion.span className="deck-shade" style={{ opacity: shade }} aria-hidden="true" />
 
         <div className="deck-text">
+          <span className="deck-mark" aria-hidden="true">
+            &lt;/&gt;
+          </span>
           <motion.div className="deck-top" {...rise(0)}>
             <span className="deck-num">{pad(index + 1)}</span>
             <span className="deck-total">/ {pad(total)}</span>
@@ -72,15 +76,28 @@ export default function ProjectCard({ project, index, total, progress }) {
             </span>
           </motion.div>
 
-          {/* the heading watches the viewport; its clipped line slides up (a clipped child can never "be in view") */}
-          <motion.h3 className="deck-title" initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.5 }}>
-            <motion.span
-              variants={{ hidden: { y: '110%' }, show: { y: 0 } }}
-              transition={{ duration: 0.9, delay: 0.05, ease: EASE }}
-            >
-              <Link href={details}>{name}</Link>
+          {/* glossy icon tile + name + one-line pitch (the GitHub README project card) */}
+          <div className="deck-head">
+            <motion.span className="deck-tile" aria-hidden="true" {...rise(0.02)}>
+              <i className={project.icon}></i>
             </motion.span>
-          </motion.h3>
+            <div className="deck-head-text">
+              {/* the heading watches the viewport; its clipped line slides up (a clipped child can never "be in view") */}
+              <motion.h3 className="deck-title" initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.5 }}>
+                <motion.span
+                  variants={{ hidden: { y: '110%' }, show: { y: 0 } }}
+                  transition={{ duration: 0.9, delay: 0.05, ease: EASE }}
+                >
+                  <Link href={details}>{name}</Link>
+                </motion.span>
+              </motion.h3>
+              {project.subtitle && (
+                <motion.p className="deck-sub" {...rise(0.08)}>
+                  {project.subtitle}
+                </motion.p>
+              )}
+            </div>
+          </div>
 
           <motion.p className="deck-desc" {...rise(0.12)}>{project.description}</motion.p>
 
@@ -131,6 +148,8 @@ export default function ProjectCard({ project, index, total, progress }) {
           </span>
         </Link>
       </motion.article>
+      {/* one coder cat keeps watch over the deck */}
+      {index === 0 && <Cat3D fur="orange" look="hacker" className="deck-cat3d" />}
     </div>
   );
 }

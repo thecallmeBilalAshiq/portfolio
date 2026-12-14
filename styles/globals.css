@@ -4513,3 +4513,7 @@ html.fx3d .edu-card.reveal-3d:not(.in-view) .edu-bar i { transform: scaleX(0); t
     .deck-tile { width: 2.9rem; height: 2.9rem; font-size: 1.1rem; }
     .deck-mark { font-size: 6rem; }
 }
+
+/* film reel: videos show their poster frame with a play badge */
+.film-pic { position: relative; }
+.film-play { position: absolute; left: 50%; top: 50%; translate: -50% -50%; display: grid; place-items: center; width: 2.6rem; height: 2.6rem; padding-left: 0.18rem; border-radius: 50%; font-size: 0.9rem; color: #fff; background: rgba(2, 6, 23, 0.55); border: 1.5px solid rgba(255, 255, 255, 0.75); box-shadow: 0 0 22px -4px rgba(34, 211, 238, 0.7); backdrop-filter: blur(4px); }

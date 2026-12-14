@@ -38,34 +38,35 @@ export const projectsData = [
     lessonsLearned: 'Mastering e-commerce cart state caching and responsive luxury brand UI/UX patterns.'
   },
   {
-    id: 'career-proserve',
-    image: '/projects/career-proserve.jpg', // project visual
-    accent: '#8b5cf6', // glow colour taken from the project's own brand
+    id: 'glimstack',
+    image: '/projects/glimstack.jpg', // project visual
+    accent: '#ff5a1f', // glow colour taken from the project's own brand
     browserFrame: true, // the visual is a website, so it sits in a browser bar
-    icon: 'fas fa-briefcase', // emblem on the project card
-    title: 'Career ProServe - Recruitment & B2B Platform',
-    subtitle: 'Enterprise job application & mystery shopper management platform',
-    description: 'Developed a full-stack corporate/executive recruitment platform for CEO/Founder featuring job postings, future jobs, training management, mystery shopper services, admin dashboard, role-based access, and CSV/Excel reporting.',
-    tags: ['Next.js', 'Cloudinary', 'PostgreSQL', 'Supabase', 'Freelance'],
-    categories: ['freelance', 'web'],
+    icon: 'fas fa-magnifying-glass', // emblem on the project card
+    title: 'Glimstack - Website Tech Stack & Health Scanner',
+    subtitle: "Any site's tech stack, versions and an A–F health grade",
+    description: 'Open-source Chrome extension and web scanner that detects any website\'s technology stack with versions and evidence, then grades its security, performance, SEO, privacy and freshness A to F. No sign-up.',
+    tags: ['TypeScript', 'Next.js', 'Chrome MV3', 'Supabase', 'OSV.dev'],
+    categories: ['web', 'security'],
     links: [
-      { label: 'Live site', url: 'https://sapphireproserve.vercel.app', icon: 'fas fa-arrow-up-right-from-square' },
-      { label: 'Code', url: 'https://github.com/thecallmeBilalAshiq/careersproserve', icon: 'fab fa-github' }
+      { label: 'Live site', url: 'https://glimstack.vercel.app', icon: 'fas fa-arrow-up-right-from-square' },
+      { label: 'Extension', url: 'https://github.com/thecallmeBilalAshiq/Glimstack/releases/latest', icon: 'fab fa-chrome' },
+      { label: 'Code', url: 'https://github.com/thecallmeBilalAshiq/Glimstack', icon: 'fab fa-github' }
     ],
-    badge: 'Enterprise Platform',
+    badge: 'Open Source',
     featured: true,
 
-    problemStatement: 'Managing candidate pools, mystery shopper reports, and corporate training signups via legacy spreadsheets created data silos and processing delays.',
-    solution: 'Designed an integrated corporate portal featuring status workflows, filtered data views, and multi-format Excel export.',
+    problemStatement: 'Seeing what a website is built with, and whether it is healthy, meant juggling several paid tools, browser plugins without evidence, and manual header and SEO checks.',
+    solution: 'A Chrome extension that detects the stack right on the page with the evidence behind each detection, plus a website that scans any URL in a real browser and returns a full A–Z report with one A–F grade.',
     features: [
-      'Interactive Admin Dashboard with Accepted/Rejected status controls',
-      'Excel & CSV reporting generation across applicant modules',
-      'Role-based security access & Cloudinary document uploads',
-      'High-contrast executive light-mode interface'
+      '7,700+ technology signatures, each with its version and evidence',
+      'One A–F grade from security, performance, SEO, privacy and freshness',
+      'Passive security checks: leaked keys, missing headers, weak cookies, vulnerable libraries via OSV.dev',
+      'Vibe score for AI-built sites, side-by-side compare and shareable grade cards'
     ],
-    architectureDiagram: 'Next.js App -> Cloudinary Storage -> Supabase Postgres',
-    challenges: 'Implementing robust role-based access control and persistent status state sync across admin sessions.',
-    lessonsLearned: 'Building enterprise-ready data tables with seamless search, sort, and batch export capabilities.'
+    architectureDiagram: 'Chrome MV3 Extension + Next.js Website -> Headless Browser Scanner -> Supabase',
+    challenges: 'Keeping 7,700+ detections accurate and evidence-backed while every scan stays passive and private.',
+    lessonsLearned: 'Shipping an open-source product end to end: extension, scanner, 590+ tests and free-tier deploys.'
   },
   {
     id: 'mashoor-fabrics',
@@ -302,5 +303,35 @@ export const projectsData = [
     architectureDiagram: 'Figma Wireframes -> Component Design System -> Interactive Prototype Flow',
     challenges: 'Designing smooth animated menu drawer interactions in Figma.',
     lessonsLearned: 'User-centered design principles, spatial layout design systems, and rapid prototyping.'
+  },
+  {
+    id: 'career-proserve',
+    image: '/projects/career-proserve.jpg', // project visual
+    accent: '#8b5cf6', // glow colour taken from the project's own brand
+    browserFrame: true, // the visual is a website, so it sits in a browser bar
+    icon: 'fas fa-briefcase', // emblem on the project card
+    title: 'Career ProServe - Recruitment & B2B Platform',
+    subtitle: 'Enterprise job application & mystery shopper management platform',
+    description: 'Developed a full-stack corporate/executive recruitment platform for CEO/Founder featuring job postings, future jobs, training management, mystery shopper services, admin dashboard, role-based access, and CSV/Excel reporting.',
+    tags: ['Next.js', 'Cloudinary', 'PostgreSQL', 'Supabase', 'Freelance'],
+    categories: ['freelance', 'web'],
+    links: [
+      { label: 'Live site', url: 'https://sapphireproserve.vercel.app', icon: 'fas fa-arrow-up-right-from-square' },
+      { label: 'Code', url: 'https://github.com/thecallmeBilalAshiq/careersproserve', icon: 'fab fa-github' }
+    ],
+    badge: 'Enterprise Platform',
+    featured: true,
+
+    problemStatement: 'Managing candidate pools, mystery shopper reports, and corporate training signups via legacy spreadsheets created data silos and processing delays.',
+    solution: 'Designed an integrated corporate portal featuring status workflows, filtered data views, and multi-format Excel export.',
+    features: [
+      'Interactive Admin Dashboard with Accepted/Rejected status controls',
+      'Excel & CSV reporting generation across applicant modules',
+      'Role-based security access & Cloudinary document uploads',
+      'High-contrast executive light-mode interface'
+    ],
+    architectureDiagram: 'Next.js App -> Cloudinary Storage -> Supabase Postgres',
+    challenges: 'Implementing robust role-based access control and persistent status state sync across admin sessions.',
+    lessonsLearned: 'Building enterprise-ready data tables with seamless search, sort, and batch export capabilities.'
   }
 ];

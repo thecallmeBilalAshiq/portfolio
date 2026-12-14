@@ -79,7 +79,7 @@ export default function PolaroidWall({ items }) {
                     >
                       <span className="polaroid-peg" aria-hidden="true"></span>
                       <span className="polaroid-photo">
-                        {it.video ? <video src={it.src} muted playsInline preload="metadata"></video> : <img src={it.src} alt="" loading="lazy" />}
+                        {it.video ? <video src={it.src} poster={it.poster} muted playsInline preload={it.poster ? 'none' : 'metadata'}></video> : <img src={it.src} alt="" loading="lazy" />}
                         {it.video && <i className="fas fa-play polaroid-play" aria-hidden="true"></i>}
                       </span>
                       <span className="polaroid-caption">{it.title}</span>

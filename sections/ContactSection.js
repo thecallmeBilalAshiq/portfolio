@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import SectionTitle from '@/components/SectionTitle';
+import Cat3D from '@/components/Cat3D';
 import { personalInfo as p } from '@/data/personal';
 
 const EMAIL = p.email;
@@ -125,63 +126,66 @@ export default function ContactSection() {
             </dl>
           </div>
 
-          {/* transmit: a terminal-style form */}
-          <form className="term comms-term" onSubmit={handleSubmit}>
-            <div className="term-bar">
-              <span className="term-dots" aria-hidden="true">
-                <i></i>
-                <i></i>
-                <i></i>
-              </span>
-              <span className="term-title">
-                <i className="fas fa-terminal" aria-hidden="true"></i> transmit.sh
-              </span>
-              <span className="term-ping">● ready</span>
-            </div>
-            <div className="term-body">
-              <p className="term-cmd">
-                <span className="term-prompt">bilal@lahore:~$</span> ./transmit --to bilal
-              </p>
-              <p className="term-out"># Fill in the fields. Your email app sends the message; nothing is stored here.</p>
-
-              <div className="tx-fields">
-                <label className="tx-field">
-                  <span>› name</span>
-                  <input name="name" value={form.name} onChange={handleChange} placeholder="John Smith" autoComplete="name" required />
-                </label>
-                <label className="tx-field">
-                  <span>› email</span>
-                  <input type="email" name="email" value={form.email} onChange={handleChange} placeholder="you@example.com" autoComplete="email" required />
-                </label>
-                <label className="tx-field">
-                  <span>› subject</span>
-                  <input name="subject" value={form.subject} onChange={handleChange} placeholder="A project, a role, an idea" required />
-                </label>
-                <label className="tx-field is-message">
-                  <span>› message</span>
-                  <textarea name="message" value={form.message} onChange={handleChange} placeholder="Tell me what you have in mind…" rows={5} required></textarea>
-                </label>
+          <div className="cat-perch">
+            {/* transmit: a terminal-style form */}
+            <form className="term comms-term" onSubmit={handleSubmit}>
+              <div className="term-bar">
+                <span className="term-dots" aria-hidden="true">
+                  <i></i>
+                  <i></i>
+                  <i></i>
+                </span>
+                <span className="term-title">
+                  <i className="fas fa-terminal" aria-hidden="true"></i> transmit.sh
+                </span>
+                <span className="term-ping">● ready</span>
               </div>
+              <div className="term-body">
+                <p className="term-cmd">
+                  <span className="term-prompt">bilal@lahore:~$</span> ./transmit --to bilal
+                </p>
+                <p className="term-out"># Fill in the fields. Your email app sends the message; nothing is stored here.</p>
 
-              <button type="submit" className="tx-submit">
-                <i className="fas fa-paper-plane" aria-hidden="true"></i> Transmit message
-              </button>
-
-              {sent > 0 && (
-                <div className="tx-log" key={sent} role="status">
-                  <p>
-                    <span className="term-prompt">›</span> packing message ........ <b>ok</b>
-                  </p>
-                  <p>
-                    <span className="term-prompt">›</span> routing to {EMAIL} ... <b>ok</b>
-                  </p>
-                  <p className="tx-done">
-                    ✓ handed to your email app. Press send there, or write to <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.
-                  </p>
+                <div className="tx-fields">
+                  <label className="tx-field">
+                    <span>› name</span>
+                    <input name="name" value={form.name} onChange={handleChange} placeholder="John Smith" autoComplete="name" required />
+                  </label>
+                  <label className="tx-field">
+                    <span>› email</span>
+                    <input type="email" name="email" value={form.email} onChange={handleChange} placeholder="you@example.com" autoComplete="email" required />
+                  </label>
+                  <label className="tx-field">
+                    <span>› subject</span>
+                    <input name="subject" value={form.subject} onChange={handleChange} placeholder="A project, a role, an idea" required />
+                  </label>
+                  <label className="tx-field is-message">
+                    <span>› message</span>
+                    <textarea name="message" value={form.message} onChange={handleChange} placeholder="Tell me what you have in mind…" rows={5} required></textarea>
+                  </label>
                 </div>
-              )}
-            </div>
-          </form>
+
+                <button type="submit" className="tx-submit">
+                  <i className="fas fa-paper-plane" aria-hidden="true"></i> Transmit message
+                </button>
+
+                {sent > 0 && (
+                  <div className="tx-log" key={sent} role="status">
+                    <p>
+                      <span className="term-prompt">›</span> packing message ........ <b>ok</b>
+                    </p>
+                    <p>
+                      <span className="term-prompt">›</span> routing to {EMAIL} ... <b>ok</b>
+                    </p>
+                    <p className="tx-done">
+                      ✓ handed to your email app. Press send there, or write to <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.
+                    </p>
+                  </div>
+                )}
+              </div>
+            </form>
+            <Cat3D fur="grey" className="perch-cat3d" />
+          </div>
         </div>
       </div>
     </section>

@@ -6,7 +6,9 @@ import Cat3D from '@/components/Cat3D';
 import { personalInfo as p } from '@/data/personal';
 
 const EMAIL = p.email;
-const social = (name) => p.socialLinks.find((l) => l.name === name)?.url;
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const SUBJECTS = ['💼 Job opportunity', '🚀 Project idea', '🤝 Collaboration', '☕ Just saying hi'];
+const external = (url) => (url.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {});
 
 // Lahore time, filled on the client so server and browser HTML match.
 function useLahoreTime() {
@@ -21,8 +23,9 @@ function useLahoreTime() {
   return time;
 }
 
-// Contact as a comms console in the site's HUD style: an uplink panel (radar + channels) and a
-// terminal-style form. No backend: the message is handed to the visitor's own email app.
+// Contact as a comms console: a 3D stage (the comms cat on a holo pad, contact channels orbiting it) and a
+// terminal-style form with a signal meter and one-tap subjects. No backend: the message is handed to the
+// visitor's own email app, and the cat meows when it goes.
 export default function ContactSection() {
   const [form, setForm] = useState({ name: '', email: '', subject: '', message: '' });
   const [sent, setSent] = useState(0); // bumps on each send, so the log replays
@@ -30,6 +33,7 @@ export default function ContactSection() {
   const time = useLahoreTime();
 
   const handleChange = (e) => setForm((f) => ({ ...f, [e.target.name]: e.target.value }));
+  const filled = [form.name.trim(), EMAIL_RE.test(form.email), form.subject.trim(), form.message.trim()].filter(Boolean).length;
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -51,9 +55,6 @@ export default function ContactSection() {
     }
   };
 
-  const linkedin = social('LinkedIn');
-  const github = social('GitHub');
-
   return (
     <section id="contact" className="section">
       <div className="container">
@@ -63,133 +64,117 @@ export default function ContactSection() {
         />
 
         <div className="about-console comms">
-          {/* uplink: radar over Lahore + every channel */}
-          <div className="idc">
+          {/* stage: the comms cat on a holo pad, every channel orbiting it (hover pauses the orbit) */}
+          <div className="idc stage">
             <div className="idc-top">
               <span>Comms · Uplink</span>
-              <span className="idc-live">Online</span>
+              <span className="idc-live">Online · {time} PKT</span>
             </div>
-            <div className="idc-scan">
-              <i className="idc-grid" aria-hidden="true"></i>
-              <div className="radar" aria-hidden="true">
-                <i className="radar-sweep"></i>
-                <span className="radar-blip">
-                  <em>LHR</em>
-                </span>
+            <div className="stage-scene">
+              <i className="stage-pad" aria-hidden="true"></i>
+              <div className="stage-orbit">
+                <ul className="stage-ring" aria-label="Contact channels">
+                  {p.socialLinks.map((l, i) => (
+                    <li key={l.name} style={{ '--i': i, '--n': p.socialLinks.length }}>
+                      <a href={l.url} aria-label={l.name} title={l.name} {...external(l.url)}>
+                        <i className={l.icon} aria-hidden="true"></i>
+                        <span>{l.name}</span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
               </div>
-              <span className="idc-tag is-tl" aria-hidden="true">UPLINK · ACTIVE</span>
-              <span className="idc-tag is-tr" aria-hidden="true">31.52N 74.35E</span>
-              <span className="idc-verified">
-                <i className="fas fa-satellite-dish" aria-hidden="true"></i> Channel open
+              <Cat3D fur="grey" look="comms" poke={sent} className="stage-cat" />
+              <span className="comms-bubble" key={sent} aria-hidden="true">
+                {sent ? (
+                  <>
+                    sent! <b>📨</b>
+                  </>
+                ) : (
+                  <>
+                    click me · say hi <b>👋</b>
+                  </>
+                )}
               </span>
             </div>
-            <dl className="idc-data">
-              <div>
-                <dt>Email</dt>
-                <dd className="comms-email">
-                  <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
-                  <button type="button" className="comms-copy" onClick={copyEmail} aria-label="Copy email address">
-                    <i className={`fas ${copied ? 'fa-check' : 'fa-copy'}`} aria-hidden="true"></i> {copied ? 'Copied' : 'Copy'}
-                  </button>
-                </dd>
-              </div>
-              <div>
-                <dt>Phone</dt>
-                <dd>
-                  <a href={`tel:${p.phone.replace(/\s/g, '')}`}>{p.phone}</a>
-                </dd>
-              </div>
-              {linkedin && (
-                <div>
-                  <dt>LinkedIn</dt>
-                  <dd>
-                    <a href={linkedin} target="_blank" rel="noopener noreferrer">{linkedin.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')}</a>
-                  </dd>
-                </div>
-              )}
-              {github && (
-                <div>
-                  <dt>GitHub</dt>
-                  <dd>
-                    <a href={github} target="_blank" rel="noopener noreferrer">{github.replace(/^https?:\/\//, '')}</a>
-                  </dd>
-                </div>
-              )}
-              <div>
-                <dt>Local time</dt>
-                <dd>{time} PKT · Lahore</dd>
-              </div>
-              <div>
-                <dt>Status</dt>
-                <dd className="idc-open">{p.statusPill}</dd>
-              </div>
-            </dl>
+            <div className="comms-email">
+              <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
+              <button type="button" className="comms-copy" onClick={copyEmail} aria-label="Copy email address">
+                <i className={`fas ${copied ? 'fa-check' : 'fa-copy'}`} aria-hidden="true"></i> {copied ? 'Copied' : 'Copy'}
+              </button>
+            </div>
           </div>
 
-          <div className="cat-perch">
-            {/* transmit: a terminal-style form */}
-            <form className="term comms-term" onSubmit={handleSubmit}>
-              <div className="term-bar">
-                <span className="term-dots" aria-hidden="true">
-                  <i></i>
-                  <i></i>
-                  <i></i>
-                </span>
-                <span className="term-title">
-                  <i className="fas fa-terminal" aria-hidden="true"></i> transmit.sh
-                </span>
-                <span className="term-ping">● ready</span>
-              </div>
-              <div className="term-body">
-                <p className="term-cmd">
-                  <span className="term-prompt">bilal@lahore:~$</span> ./transmit --to bilal
-                </p>
-                <p className="term-out"># Fill in the fields. Your email app sends the message; nothing is stored here.</p>
+          {/* transmit: a terminal-style form */}
+          <form className="term comms-term" onSubmit={handleSubmit}>
+            <div className="term-bar">
+              <span className="term-dots" aria-hidden="true">
+                <i></i>
+                <i></i>
+                <i></i>
+              </span>
+              <span className="term-title">
+                <i className="fas fa-terminal" aria-hidden="true"></i> transmit.sh
+              </span>
+              {/* signal meter: one bar per filled field */}
+              <span className={`tx-signal ${filled === 4 ? 'is-ready' : ''}`} role="status" aria-label={`${filled} of 4 fields filled`}>
+                {[0, 1, 2, 3].map((b) => (
+                  <i key={b} className={b < filled ? 'on' : ''}></i>
+                ))}
+                <em>{filled === 4 ? 'ready' : `${filled}/4`}</em>
+              </span>
+            </div>
+            <div className="term-body">
+              <p className="term-cmd">
+                <span className="term-prompt">bilal@lahore:~$</span> ./transmit --to bilal
+              </p>
+              <p className="term-out"># Fill in the fields. Your email app sends the message; nothing is stored here.</p>
 
-                <div className="tx-fields">
-                  <label className="tx-field">
-                    <span>› name</span>
-                    <input name="name" value={form.name} onChange={handleChange} placeholder="John Smith" autoComplete="name" required />
-                  </label>
-                  <label className="tx-field">
-                    <span>› email</span>
-                    <input type="email" name="email" value={form.email} onChange={handleChange} placeholder="you@example.com" autoComplete="email" required />
-                  </label>
-                  <label className="tx-field">
-                    <span>› subject</span>
-                    <input name="subject" value={form.subject} onChange={handleChange} placeholder="A project, a role, an idea" required />
-                  </label>
-                  <label className="tx-field is-message">
-                    <span>› message</span>
-                    <textarea name="message" value={form.message} onChange={handleChange} placeholder="Tell me what you have in mind…" rows={5} required></textarea>
-                  </label>
+              <div className="tx-fields">
+                <label className="tx-field">
+                  <span>› name</span>
+                  <input name="name" value={form.name} onChange={handleChange} placeholder="John Smith" autoComplete="name" required />
+                </label>
+                <label className="tx-field">
+                  <span>› email</span>
+                  <input type="email" name="email" value={form.email} onChange={handleChange} placeholder="you@example.com" autoComplete="email" required />
+                </label>
+                <label className="tx-field">
+                  <span>› subject</span>
+                  <input name="subject" value={form.subject} onChange={handleChange} placeholder="A project, a role, an idea" required />
+                </label>
+                <div className="tx-chips" role="group" aria-label="Quick subjects">
+                  {SUBJECTS.map((sub) => (
+                    <button key={sub} type="button" className={form.subject === sub ? 'on' : ''} onClick={() => setForm((f) => ({ ...f, subject: sub }))}>
+                      {sub}
+                    </button>
+                  ))}
                 </div>
-
-                <button type="submit" className="tx-submit">
-                  <i className="fas fa-paper-plane" aria-hidden="true"></i> Transmit message
-                </button>
-
-                {sent > 0 && (
-                  <div className="tx-log" key={sent} role="status">
-                    <p>
-                      <span className="term-prompt">›</span> packing message ........ <b>ok</b>
-                    </p>
-                    <p>
-                      <span className="term-prompt">›</span> routing to {EMAIL} ... <b>ok</b>
-                    </p>
-                    <p className="tx-done">
-                      ✓ handed to your email app. Press send there, or write to <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.
-                    </p>
-                  </div>
-                )}
+                <label className="tx-field is-message">
+                  <span>› message</span>
+                  <textarea name="message" value={form.message} onChange={handleChange} placeholder="Tell me what you have in mind…" rows={5} required></textarea>
+                </label>
               </div>
-            </form>
-            {/* comms officer: headset on, waving hello */}
-            <Cat3D fur="grey" look="comms" className="perch-cat3d comms-cat" />
-            <span className="comms-bubble" aria-hidden="true">
-              say hi <b>👋</b>
-            </span>
-          </div>
+
+              <button type="submit" className={`tx-submit ${filled === 4 ? 'is-ready' : ''}`}>
+                <i className={`fas fa-paper-plane ${sent ? 'is-flying' : ''}`} aria-hidden="true" key={sent}></i> Transmit message
+              </button>
+
+              {sent > 0 && (
+                <div className="tx-log" key={sent} role="status">
+                  <p>
+                    <span className="term-prompt">›</span> packing message ........ <b>ok</b>
+                  </p>
+                  <p>
+                    <span className="term-prompt">›</span> routing to {EMAIL} ... <b>ok</b>
+                  </p>
+                  <p className="tx-done">
+                    ✓ handed to your email app. Press send there, or write to <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.
+                  </p>
+                </div>
+              )}
+            </div>
+          </form>
         </div>
       </div>
     </section>

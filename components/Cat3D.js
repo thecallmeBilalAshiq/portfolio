@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
+import PawTrail from '@/components/PawTrail';
 
 // A small 3D cat, ray-marched in one fragment shader (same no-library approach as Universe3D):
 // soft-blended shapes, key light with soft shadows, ambient occlusion, velvety fur rim and glossy eyes.
@@ -12,7 +13,7 @@ const VERT = `attribute vec2 aPos; void main(){ gl_Position = vec4(aPos, 0.0, 1.
 const FRAG = `
 precision highp float;
 uniform vec2 uRes, uLook;
-uniform float uTime, uSleep, uOpen, uEar;
+uniform float uTime, uSleep, uOpen, uEar, uHack;
 uniform vec3 uFur, uStripe, uEye, uRim;
 
 vec3 gHead; float gYaw, gPitch, gRoll;
@@ -44,6 +45,26 @@ float earD(vec3 q){ return sdCone(earSpace(q), vec3(0.0), vec3(0.0, 0.38, 0.0), 
 vec3 eyeSpace(vec3 q){ return vec3(abs(q.x), q.yz) - vec3(0.19, 0.04, 0.33); }
 float eyeD(vec3 q){ return sdE(eyeSpace(q), vec3(0.09, max(0.105 * uOpen, 0.014), 0.08)); }
 float noseD(vec3 q){ return sdE(q - vec3(0.0, -0.085, 0.43), vec3(0.052, 0.034, 0.036)); }
+float sdTorus(vec3 p, float R, float r){ return length(vec2(length(p.xz) - R, p.y)) - r; }
+
+// hacker look: noir fedora (ears poke through), round glasses, hoodie collar and drawstrings
+vec3 hatSpace(vec3 q){ vec3 h = q - vec3(0.02, 0.33, -0.03); h.xy = rot(0.16) * h.xy; return h; }
+float hatD(vec3 q){
+  vec3 h = hatSpace(q);
+  float brim = sdE(h, vec3(0.6, 0.035, 0.54));
+  float crown = max(sdE(h - vec3(0.0, 0.15, 0.0), vec3(0.3, 0.24, 0.29)), h.y - 0.29);
+  crown = max(crown, -sdE(h - vec3(0.0, 0.33, 0.0), vec3(0.07, 0.06, 0.3)));   // the pinch on top
+  return smin(brim, crown, 0.04);
+}
+float glassesD(vec3 q){
+  vec3 qs = vec3(abs(q.x), q.yz);
+  vec3 e = qs - vec3(0.19, 0.04, 0.435);
+  float d = sdTorus(vec3(e.x, e.z, e.y), 0.115, 0.016);
+  d = min(d, sdCone(q, vec3(-0.075, 0.07, 0.45), vec3(0.075, 0.07, 0.45), 0.013, 0.013));
+  return min(d, sdCone(qs, vec3(0.3, 0.05, 0.42), vec3(0.44, 0.09, 0.02), 0.011, 0.011));
+}
+float hoodD(vec3 p){ return sdTorus(p - vec3(0.0, 1.03, 0.02), 0.33, 0.1); }
+float stringsD(vec3 p){ return sdCone(vec3(abs(p.x), p.yz), vec3(0.1, 0.98, 0.4), vec3(0.12, 0.7, 0.415), 0.017, 0.02); }
 
 float headD(vec3 q){
   float d = sdE(q, vec3(0.5, 0.42, 0.43));
@@ -57,6 +78,11 @@ float tail(vec3 p, vec3 a, vec3 b, vec3 c, vec3 e){
   return smin(d, sdCone(p, c, e, 0.08, 0.065), 0.04);
 }
 
+float tailSit(vec3 p){
+  float w = sin(uTime * 1.7);
+  return tail(p, vec3(-0.2, 0.12, -0.58), vec3(-0.7, 0.1, -0.28), vec3(-0.8, 0.11, 0.14), vec3(-0.6 + 0.07 * w, 0.2 + 0.14 * w, 0.44));
+}
+
 float bodyD(vec3 p){
   float w = sin(uTime * 1.7);
   vec3 s = vec3(abs(p.x), p.yz);
@@ -68,8 +94,7 @@ float bodyD(vec3 p){
     d = smin(d, sdCone(s, vec3(0.17, 0.72, 0.2), vec3(0.19, 0.12, 0.36), 0.105, 0.095), 0.08);  // front legs
     d = smin(d, sdE(s - vec3(0.19, 0.07, 0.42), vec3(0.125, 0.08, 0.15)), 0.05);              // front paws
     d = smin(d, sdE(s - vec3(0.42, 0.09, 0.14), vec3(0.15, 0.09, 0.25)), 0.09);               // hind feet
-    d = smin(d, tail(p, vec3(-0.2, 0.12, -0.58), vec3(-0.7, 0.1, -0.28), vec3(-0.8, 0.11, 0.14),
-                     vec3(-0.6 + 0.07 * w, 0.2 + 0.14 * w, 0.44)), 0.06);
+    d = smin(d, tailSit(p), 0.06);
   } else {
     float br = 1.0 + 0.03 * sin(uTime * 1.3);
     d = sdE(p - vec3(0.0, 0.36, -0.05), vec3(0.74, 0.37 * br, 0.56));
@@ -83,6 +108,10 @@ float bodyD(vec3 p){
 float map(vec3 p){
   vec3 q = toHead(p);
   float d = smin(bodyD(p), headD(q), 0.12);
+  if (uHack > 0.5) {
+    d = smin(d, hoodD(p), 0.05);
+    d = min(d, min(hatD(q), min(glassesD(q), stringsD(p))));
+  }
   return min(d, min(eyeD(q), noseD(q)));
 }
 
@@ -118,14 +147,26 @@ vec3 shade(vec3 p, vec3 rd, vec3 L){
   vec3 n = calcNormal(p);
   vec3 q = toHead(p);
   vec3 fur = lin(uFur), cream = lin(vec3(1.0, 0.95, 0.9)), pink = lin(vec3(1.0, 0.62, 0.72));
-  vec3 alb; float gloss = 0.0;
+  vec3 alb, emit = vec3(0.0); float gloss = 0.0;
+  bool hack = uHack > 0.5;
 
-  if (eyeD(q) < 0.006) {
+  if (hack && glassesD(q) < 0.006) {
+    alb = vec3(0.012); gloss = 0.9;                                   // black frames
+  } else if (hack && hatD(q) < 0.006) {
+    vec3 h = hatSpace(q);
+    float band = step(0.04, h.y) * step(h.y, 0.1);                   // ribbon just above the brim
+    alb = mix(lin(vec3(0.17, 0.18, 0.23)), lin(vec3(0.13, 0.83, 0.93)), band);
+    emit = lin(vec3(0.13, 0.83, 0.93)) * band * 0.35;                // glowing cyan hatband
+    gloss = 0.15;
+  } else if (hack && stringsD(p) < 0.006) {
+    alb = lin(vec3(0.85, 0.88, 0.95));
+  } else if (eyeD(q) < 0.006) {
     vec3 e = eyeSpace(q);
     float r = length(e.xy / vec2(0.09, 0.105));
     alb = mix(lin(uEye), lin(uEye) * 0.35, smoothstep(0.55, 1.0, r));
     alb = mix(vec3(0.004), alb, smoothstep(0.5, 0.58, r));          // big round pupil
     if (uOpen < 0.3) alb = lin(vec3(0.16, 0.12, 0.2));              // closed: dark lash line
+    if (hack) emit = lin(vec3(0.25, 1.0, 0.55)) * 0.55 * smoothstep(0.58, 0.7, r) * (1.0 - smoothstep(0.95, 1.0, r)); // hacker-green glow
     gloss = 1.0;
   } else if (noseD(q) < 0.006) {
     alb = pink; gloss = 0.4;
@@ -146,6 +187,14 @@ vec3 shade(vec3 p, vec3 rd, vec3 L){
     vec3 e = earSpace(q);
     float inner = step(earD(q), 0.012) * step(0.04, e.z) * (1.0 - smoothstep(0.07, 0.1, abs(e.x) + e.y * 0.22)) * smoothstep(0.02, 0.08, e.y);
     alb = mix(alb, pink, inner);
+    // hoodie over the body (head, paws and tail stay fur), with a glowing badge on the chest
+    if (hack && (hoodD(p) < 0.008 || (headD(q) > 0.03 && p.y > 0.17 && tailSit(p) > 0.02))) {
+      alb = lin(vec3(0.14, 0.19, 0.3));
+      float badge = (1.0 - smoothstep(0.008, 0.016, abs(length(p.xy - vec2(0.0, 0.74)) - 0.065))) * step(0.3, p.z);
+      badge = max(badge, (1.0 - smoothstep(0.008, 0.016, length(p.xy - vec2(0.0, 0.74)))) * step(0.3, p.z));
+      alb = mix(alb, lin(vec3(0.13, 0.83, 0.93)), badge);
+      emit += lin(vec3(0.13, 0.83, 0.93)) * badge * 0.8;
+    }
   }
 
   float dif = clamp((dot(n, L) + 0.3) / 1.3, 0.0, 1.0);                 // wrapped: soft like fur
@@ -159,7 +208,7 @@ vec3 shade(vec3 p, vec3 rd, vec3 L){
   col += alb * fre * 0.25;                                              // velvety sheen
   vec3 hv = normalize(L - rd);
   col += gloss * (pow(max(dot(n, hv), 0.0), 120.0) * 4.0 + pow(max(dot(n, normalize(vec3(0.6, 0.3, 1.0) - rd)), 0.0), 200.0) * 2.0) * sh;
-  return col;
+  return col + emit;
 }
 
 void main(){
@@ -170,6 +219,7 @@ void main(){
     gHead = vec3(0.0, 1.4 + 0.01 * sin(t * 2.2), 0.1);
     gYaw = -uLook.x * 0.6; gPitch = uLook.y * 0.3; gRoll = uLook.x * 0.12 + 0.04 * sin(t * 0.7);
     ro = vec3(0.0, 1.6, 4.6); ta = vec3(0.0, 1.0, 0.0); f = 1.95; C = vec3(-0.05, 1.0, 0.0); R = 1.32;
+    if (uHack > 0.5) { ta.y = 1.1; f = 1.8; C.y = 1.12; R = 1.48; }   // room for the hat
   } else {
     gHead = vec3(-0.08, 0.66 + 0.012 * sin(t * 1.3), 0.34);
     gYaw = 0.25; gPitch = 0.22; gRoll = 0.32;
@@ -217,9 +267,9 @@ const FURS = {
   grey: { fur: [0.58, 0.6, 0.68], stripe: [0.36, 0.38, 0.46], eye: [1.0, 0.78, 0.25] },
 };
 
-const RIM = [0.13, 0.83, 0.93]; // the site's cyan glow (#22d3ee) catching the fur edges
-
-export default function Cat3D({ fur = 'orange', sleep = false, className = '' }) {
+// rim: the glow colour catching the fur edges (defaults to the site's cyan); trail: paw prints leading to the cat
+// look: 'plain' or 'hacker' (fedora, glasses, hoodie, green-glow eyes)
+export default function Cat3D({ fur = 'orange', sleep = false, rim = '#22d3ee', look = 'plain', trail = false, className = '' }) {
   const ref = useRef(null);
 
   useEffect(() => {
@@ -255,14 +305,15 @@ export default function Cat3D({ fur = 'orange', sleep = false, className = '' })
     gl.enableVertexAttribArray(loc);
     gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
     const u = Object.fromEntries(
-      ['uRes', 'uLook', 'uTime', 'uSleep', 'uOpen', 'uEar', 'uFur', 'uStripe', 'uEye', 'uRim'].map((k) => [k, gl.getUniformLocation(prog, k)])
+      ['uRes', 'uLook', 'uTime', 'uSleep', 'uHack', 'uOpen', 'uEar', 'uFur', 'uStripe', 'uEye', 'uRim'].map((k) => [k, gl.getUniformLocation(prog, k)])
     );
-    const look = FURS[fur];
-    gl.uniform3fv(u.uFur, look.fur);
-    gl.uniform3fv(u.uStripe, look.stripe);
-    gl.uniform3fv(u.uEye, look.eye);
-    gl.uniform3fv(u.uRim, RIM);
+    const coat = FURS[fur];
+    gl.uniform3fv(u.uFur, coat.fur);
+    gl.uniform3fv(u.uStripe, coat.stripe);
+    gl.uniform3fv(u.uEye, coat.eye);
+    gl.uniform3fv(u.uRim, [1, 3, 5].map((i) => parseInt(rim.slice(i, i + 2), 16) / 255));
     gl.uniform1f(u.uSleep, sleep ? 1 : 0);
+    gl.uniform1f(u.uHack, look === 'hacker' ? 1 : 0);
 
     const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const start = performance.now();
@@ -328,23 +379,13 @@ export default function Cat3D({ fur = 'orange', sleep = false, className = '' })
       canvas.removeEventListener('webglcontextlost', onLost);
       window.removeEventListener('pointermove', onPointer);
     };
-  }, [fur, sleep]);
+  }, [fur, sleep, rim, look]);
 
   return (
     <span ref={ref} className={`cat3d ${className}`} aria-hidden="true">
       <canvas />
       {/* paw prints it left walking here (the paw from the GitHub README divider) */}
-      <span className="cat3d-trail">
-        {[0, 1, 2, 3, 4, 5].map((i) => (
-          <svg key={i} viewBox="-11 -14 22 26" style={{ '--i': i }}>
-            <ellipse cx="0" cy="4" rx="7" ry="6" />
-            <circle cx="-7" cy="-5" r="3" />
-            <circle cx="-2.5" cy="-9.5" r="3" />
-            <circle cx="2.5" cy="-9.5" r="3" />
-            <circle cx="7" cy="-5" r="3" />
-          </svg>
-        ))}
-      </span>
+      {trail && <PawTrail className="cat3d-trail" />}
       {sleep && (
         <span className="cat3d-zz">
           <i>z</i>

@@ -184,7 +184,7 @@ export default function ContactSection() {
                 )}
               </div>
             </form>
-            <Cat3D fur="grey" className="perch-cat3d" />
+            <Cat3D fur="grey" trail className="perch-cat3d" />
           </div>
         </div>
       </div>

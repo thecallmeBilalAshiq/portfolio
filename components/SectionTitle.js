@@ -1,3 +1,5 @@
+import PawTrail from '@/components/PawTrail';
+
 export default function SectionTitle({ icon, subtitle, title, titleIcon, description, extraClass = '' }) {
   const headingText = title || subtitle;
 
@@ -8,6 +10,7 @@ export default function SectionTitle({ icon, subtitle, title, titleIcon, descrip
         {titleIcon && <span className="education-title-icon"><i className={titleIcon}></i></span>}
         {headingText}
       </h2>
+      <PawTrail className="title-paws" />
       {description && <p className="section-description">{description}</p>}
     </div>
   );

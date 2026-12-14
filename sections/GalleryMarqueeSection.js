@@ -3,12 +3,10 @@ import SectionTitle from '@/components/SectionTitle';
 import FilmReel from '@/components/FilmReel';
 import { listGallery } from '@/utils/galleryFiles';
 
-// Every photo in public/gallery (read at build time) on two rolling 35mm film strips; videos join via their poster frame.
+// Every photo in public/gallery (read at build time) on two rolling 35mm film strips.
 // Add photos by dropping them into public/gallery, then `npm run gallery:thumbs`.
 export default function GalleryMarqueeSection() {
-  const photos = listGallery()
-    .filter((p) => !p.video || p.poster)
-    .map((p) => (p.video ? { ...p, src: p.poster } : p));
+  const photos = listGallery().filter((p) => !p.video);
 
   return (
     <section id="gallery-marquee-section" className="gallery-marquee-section section">

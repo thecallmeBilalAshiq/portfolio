@@ -94,7 +94,7 @@ export function listGallery() {
       const base = { id: f, full, title: formatTitle(f), category: galleryCategory(f), mtime: fs.statSync(path.join(DIR, f)).mtimeMs };
       const thumb = `${f}.jpg`; // thumbs keep the full name, see scripts/gallery-thumbs.sh
       const hasThumb = fs.existsSync(path.join(DIR, 'thumbs', thumb));
-      // videos: the thumb is a poster frame (made with ffmpeg), so the film reel can show them too
+      // videos: the thumb is a poster frame (made with ffmpeg), the gallery wall's tile preview
       if (VIDEO_EXT.includes(path.extname(f).toLowerCase())) return { ...base, video: true, src: full, poster: hasThumb ? `/gallery/thumbs/${encodeURIComponent(thumb)}` : undefined, w: 16, h: 9 };
       const size = imageSize(readHead(hasThumb ? path.join(DIR, 'thumbs', thumb) : path.join(DIR, f))) || { w: 4, h: 3 };
       return { ...base, src: hasThumb ? `/gallery/thumbs/${encodeURIComponent(thumb)}` : full, w: size.w, h: size.h };

@@ -18,7 +18,6 @@ export default function FilmReel({ photos }) {
                 </span>
                 <span className="film-pic">
                   <img src={p.src} alt="" loading="lazy" />
-                  {p.video && <i className="fas fa-play film-play"></i>}
                 </span>
               </span>
             ))}

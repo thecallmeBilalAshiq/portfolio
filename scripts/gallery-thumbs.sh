@@ -10,7 +10,7 @@ for f in *.jpg *.jpeg *.JPG *.JPEG *.png *.PNG *.webp; do
   [ -f "$out" ] && continue
   sips -Z 720 -s format jpeg -s formatOptions 72 "$f" --out "$out" >/dev/null && echo "thumbnail: $out"
 done
-# videos get a poster frame (from 1s in) when ffmpeg is installed, so they can appear in the film reel
+# videos get a poster frame (from 1s in) when ffmpeg is installed: the gallery wall shows it as the tile preview
 command -v ffmpeg >/dev/null || exit 0
 for f in *.mp4 *.MP4 *.webm; do
   [ -f "$f" ] || continue

@@ -3,12 +3,17 @@
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 
-const PROMPT = 'bilal@lahore:~$';
+export const PROMPT = (
+  <>
+    bilal@lahore<b> ~ $</b>
+  </>
+);
 const reduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 // A shell session that types itself out when scrolled into view. Every line stays in the layout
 // (hidden until reached), so the panel never changes height while typing.
-export function Terminal({ steps }) {
+// children: content shown at the top of the window before the typed session (the neofetch screen)
+export function Terminal({ steps, children }) {
   const ref = useRef(null);
   const total = steps.length;
   const [st, setSt] = useState({ step: total, chars: 0, lines: 0 }); // server HTML: the whole session
@@ -63,11 +68,10 @@ export function Terminal({ steps }) {
           <i></i>
           <i></i>
         </span>
-        <span className="term-title">
-          <i className="fas fa-lock" aria-hidden="true"></i> ssh bilal@portfolio
-        </span>
-        <span className="term-ping">● 12ms</span>
+        <span className="term-title">bilal@lahore: ~ — zsh</span>
       </div>
+
+      {children}
 
       {/* readers get the whole session at once; the animated copy is visual only */}
       <div className="sr-only">

@@ -1,5 +1,6 @@
-import { Terminal, Telemetry } from '@/components/AboutConsole';
+import { Terminal, Telemetry, PROMPT } from '@/components/AboutConsole';
 import Cat3D from '@/components/Cat3D';
+import PawTrail from '@/components/PawTrail';
 import { personalInfo as p } from '@/data/personal';
 import { experienceData } from '@/data/experience';
 import { educationData } from '@/data/education';
@@ -17,22 +18,24 @@ const current = experienceData.find((e) => /present/i.test(e.date)) || experienc
 const degree = educationData[0];
 const stack = [...new Set(skillsData.slice(0, 6).flatMap((c) => c.skills.slice(0, 2).map((s) => s.name)))].map((s) => s.toLowerCase().replace(/\s+/g, '-'));
 
-const ROWS = [
-  ['Operator', p.name],
-  ['Role', p.title],
-  ['Current', `${current.position} @ ${shortName(current.company)}`],
-  ['Education', `${degree.degree} · ${degree.chip || shortName(degree.institutionName)} · ${degree.period.replace(' - ', '–')}`],
-  ['Base', `${p.location} · 31.52°N 74.35°E`],
+const host = shortName(current.company);
+const skill = (category) => skillsData.find((c) => c.category === category)?.skills[0]?.name;
+const short = (title) => title.replace(/Round II Qualifier - ICPC \d+/, 'ICPC R2').replace(/ Position - /, ' ').replace(/Competition/, 'Comp').replace(/ - /, ' ');
+const dean = awardsData.find((a) => /dean/i.test(a.badge));
+
+// neofetch readout (the README's ~/whoami card)
+const NEO = [
+  ['OS', p.location],
+  ['Host', `${current.position} @ ${host}`],
+  ['Kernel', `${degree.degree} · ${degree.chip || shortName(degree.institutionName)} '${degree.period.slice(-2)}`],
+  ['Shell', 'AI · ML · RAG · Computer Vision · LLMs'],
+  ['Packages', ['Languages', 'AI / ML', 'Frontend', 'Backend', 'DevOps & CI/CD'].map(skill).filter(Boolean).join(' · ')],
+  ['Awards', awardsData.filter((a) => /^(1st|2nd|3rd|round)/i.test(a.title)).map((a) => short(a.title)).join(' · ')],
+  ['Honors', [dean && "Dean's List", p.gpa].filter(Boolean).join(' · ')],
 ];
 
-const STEPS = [
-  { cmd: 'whoami', out: [`${p.name} · ${p.title} · ${p.location}`] },
-  { cmd: 'cat about.txt', out: [p.bio[0]] },
-  { cmd: 'cat mission.txt', out: [p.careerGoals.objective] },
-  { cmd: 'git log --oneline --author=bilal | head -4', kind: 'log', out: experienceData.slice(0, 4).map((e) => `${hash(e.company + e.position)}  ${e.position} @ ${shortName(e.company)} (${e.date})`) },
-  { cmd: 'ls ~/stack', out: [stack.join('   ')] },
-  { cmd: './contact --secure', contact: true, out: [`✓ secure channel open · ${p.email}`] },
-];
+// one short line under the neofetch screen: the first sentence of the bio
+const STEPS = [{ cmd: 'cat about.txt', out: [p.bio[0].split('. ')[0] + '.'] }];
 
 const STATS = [
   { code: 'PRJ', icon: 'fas fa-rocket', value: projectsData.length, label: 'Projects shipped', color: '#22d3ee' },
@@ -45,58 +48,68 @@ const STATS = [
 
 export default function AboutSection() {
   return (
-    <section id="about" className="section">
+    <section id="about" className="section whoami">
       <div className="container">
-        <div className="section-title-container">
-          <h2 className="shiny-3d-title">About Me</h2>
-          <p className="section-description">The engineer behind the code, live from the console.</p>
-        </div>
+        <header className="whoami-head">
+          <Cat3D sleep fur="white" className="whoami-cat" />
+          <h2 className="whoami-title">
+            <span className="sr-only">About me</span>
+            <span aria-hidden="true">
+              <b>~/</b>
+              <em>whoami</em>
+            </span>
+          </h2>
+          <PawTrail count={3} className="whoami-paws" />
+          <p className="whoami-sub">// a little about me</p>
+        </header>
 
-        <div className="about-console">
-          {/* identity scan + readout */}
-          <div className="idc">
-            <div className="idc-top">
-              <span>ID · MBA-{hash(p.name).slice(0, 4).toUpperCase()}</span>
-              <span className="idc-live">Online</span>
-            </div>
-            <div className="idc-scan">
-              <i className="idc-grid" aria-hidden="true"></i>
-              <img src={p.avatarUrl} alt={p.name} />
-              <i className="idc-laser" aria-hidden="true"></i>
-              <span className="idc-tag is-tl" aria-hidden="true">SCAN · BIOMETRIC</span>
-              <span className="idc-tag is-tr" aria-hidden="true">LHR · 31.52N</span>
-              <span className="idc-verified">
-                <i className="fas fa-fingerprint" aria-hidden="true"></i> Identity verified
-              </span>
-            </div>
-            <dl className="idc-data">
-              {ROWS.map(([k, v]) => (
-                <div key={k}>
-                  <dt>{k}</dt>
-                  <dd>{v}</dd>
-                </div>
-              ))}
-              <div>
-                <dt>Status</dt>
-                <dd className="idc-open">{p.statusPill}</dd>
+        <Terminal steps={STEPS}>
+          <div className="neo">
+            <p className="term-cmd">
+              <span className="term-prompt">{PROMPT}</span> neofetch
+            </p>
+            <div className="neo-grid">
+              {/* me, with the cat keeping me company */}
+              <div className="neo-logo">
+                <img className="neo-photo" src={p.avatarUrl} alt={p.name} />
+                <Cat3D fur="orange" look="hacker" className="neo-cat" />
               </div>
-            </dl>
-            <div className="idc-links" aria-label="Channels">
-              <span>Channels</span>
-              {p.socialLinks.map((l) => (
-                <a key={l.name} href={l.url} aria-label={l.name} title={l.name} {...(l.url.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
-                  <i className={l.icon} aria-hidden="true"></i>
-                </a>
-              ))}
+              <div className="neo-info">
+                <p className="neo-user">
+                  bilal<i>@</i>Software Engineer
+                </p>
+                <p className="neo-rule" aria-hidden="true">
+                  {'-'.repeat(24)}
+                </p>
+                <dl className="neo-rows">
+                  {NEO.map(([k, v]) => (
+                    <div key={k}>
+                      <dt>{k}:</dt>
+                      <dd>{v}</dd>
+                    </div>
+                  ))}
+                  <div>
+                    <dt>Status:</dt>
+                    <dd className="neo-status">{p.statusPill}</dd>
+                  </div>
+                  <div>
+                    <dt>Links:</dt>
+                    <dd className="neo-links">
+                      {p.socialLinks.map((l) => (
+                        <a key={l.name} href={l.url} aria-label={l.name} title={l.name} {...(l.url.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
+                          <i className={l.icon} aria-hidden="true"></i>
+                        </a>
+                      ))}
+                    </dd>
+                  </div>
+                </dl>
+                <PawTrail count={8} className="neo-paws" />
+              </div>
             </div>
           </div>
+        </Terminal>
 
-          {/* the terminal clips its contents, so the cat sits on a wrapper */}
-          <div className="cat-perch">
-            <Terminal steps={STEPS} />
-            <Cat3D sleep fur="white" className="perch-cat3d is-sleep" />
-          </div>
-        </div>
+        <PawTrail count={14} className="whoami-trail" />
 
         <Telemetry stats={STATS} />
       </div>

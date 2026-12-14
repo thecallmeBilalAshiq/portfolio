@@ -1,4 +1,5 @@
 import { Terminal, Telemetry } from '@/components/AboutConsole';
+import Cat3D from '@/components/Cat3D';
 import { personalInfo as p } from '@/data/personal';
 import { experienceData } from '@/data/experience';
 import { educationData } from '@/data/education';
@@ -90,7 +91,11 @@ export default function AboutSection() {
             </div>
           </div>
 
-          <Terminal steps={STEPS} />
+          {/* the terminal clips its contents, so the cat sits on a wrapper */}
+          <div className="cat-perch">
+            <Terminal steps={STEPS} />
+            <Cat3D sleep fur="white" className="perch-cat3d is-sleep" />
+          </div>
         </div>
 
         <Telemetry stats={STATS} />
